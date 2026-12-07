@@ -1,0 +1,4927 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio — Vídeos com IA · Jumper</title>
+<meta name="description" content="Vídeos criados com Inteligência Artificial, personalizados para o seu negócio: produto, cenário, roteiro, narração e identidade visual.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfólio — Vídeos com IA · Jumper">
+<meta property="og:description" content="Vídeos para sua marca em volume, sem o custo de uma produtora.">
+<meta property="og:url" content="https://jumper.studio/videomaker/">
+<meta property="og:image" content="https://jumper.studio/videomaker/_ds/3.16.0/cuts/land-01.jpg">
+<link rel="canonical" href="https://jumper.studio/videomaker/">
+<link rel="icon" type="image/png" href="_ds/3.16.0/favicon-180.png">
+<link rel="apple-touch-icon" href="_ds/3.16.0/favicon-180.png">
+<link rel="preload" href="https://brand.jumpers.cloud/fonts/haffer-upright.ttf" as="font" type="font/ttf" crossorigin>
+<!--
+  Identidade: Jumper Design System 3.16.0 (jumper-lab/jumper-brandmaster@aa3259ad).
+  Os dois <style> abaixo são o colors_and_type.css e o styles/components.css do runtime,
+  embutidos sem edição por build.py. A única troca é o endereço das fontes: Haffer pelo
+  espelho brand.jumpers.cloud, JetBrains Mono publicada ao lado desta página.
+  O terceiro <style> é a composição desta peça e só usa tokens.
+-->
+<style>
+/* ==========================================================
+   Jumper Design System — colors_and_type
+   Single source of truth for color + type tokens.
+   Pair with styles/components.css for component patterns.
+   ========================================================== */
+
+/* Official Haffer family — uploaded by Jumper.
+   Two variable axes: weight (100→900) and italic.
+   We register the upright + italic variables separately so the browser
+   can pick the right file without a slnt/ital axis shuffle. */
+
+@font-face {
+  font-family: "Haffer";
+  src: url("https://brand.jumpers.cloud/fonts/haffer-upright.ttf") format("truetype-variations"),
+       url("https://brand.jumpers.cloud/fonts/haffer-variable.ttf")        format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haffer";
+  src: url("https://brand.jumpers.cloud/fonts/haffer-italic.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Official JetBrains Mono — variable weight axis (100→800), upright + italic.
+   Used by --font-mono for numbers, indexed lists and technical metadata. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("_ds/3.16.0/fonts/jetbrains-mono.ttf") format("truetype-variations");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("_ds/3.16.0/fonts/jetbrains-mono-italic.ttf") format("truetype-variations");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Brand ---------- */
+  --jumper-orange:        #fa4721;
+  --jumper-orange-soft:   #ff6b47;   /* secondary accent; interaction/gradient only */
+  --jumper-orange-hover:  var(--jumper-orange-soft);
+  --jumper-purple:        #8143a7;   /* secondary; used in gradient/witness contexts only */
+  --jumper-black:         #0a0a0a;
+  --jumper-white:         #ffffff;
+  --jumper-cream:         #fffaf4;   /* light-overlay color over the auth gradient */
+
+  /* ---------- Neutral scale ---------- */
+  --gray-950: #0a0a0a;
+  --gray-900: #1a1a1a;   /* canonical dark card surface */
+  --gray-850: #181818;
+  --gray-800: #21272f;
+  --gray-700: #3e3d40;
+  --gray-600: #585e6b;
+  --gray-500: #6e6b6b;
+  --gray-400: #9ba3b0;
+  --gray-300: #a09d9d;
+  --gray-200: #cfcbc8;
+  --gray-150: #e2e4e9;
+  --gray-100: #edeff3;
+  --gray-050: #f7f7f7;
+
+/* Brand silver — the cool-gray tertiary swatch from the official
+   Estudio Cru identity. Appears in content card backgrounds and
+   applications. rgb(198,203,212) confirmed from Figma metadata. */
+--silver:  #c6cbd4;
+--silver-light: #e8eaed;
+  --success: #22c55e;
+  --warning: #eab308;
+  --error:   #ef4444;
+  --info:    #3b82f6;
+
+  /* ---------- Dataviz ----------
+     Stable categorical order shared by Flow and deck reports. Semantic roles
+     use the same tokens: chart-3 positive, chart-4 warning, chart-5 negative,
+     chart-6 cool contrast line over warm bars. */
+  --chart-1: #fa4721;
+  --chart-2: #a96bc7;
+  --chart-3: #22c55e;
+  --chart-4: #eab308;
+  --chart-5: #ef4444;
+  --chart-6: #3b82f6;
+
+  /* Fundo de gráfico: o corpo do funil de bandas e o trilho do dot plot. Não é
+     linha de grade — é a forma que liga as etapas, e precisa ser legível sem
+     competir com a série. Medido em 18/09/2026 sobre o relatório-página: no
+     branco o cinza claro; no preto, o do bloco dark abaixo. */
+  --chart-body: #e8eaee;
+
+  /* ---------- Video Editorial ----------
+     Modo escuro editorial de vídeo (canal). Constantes: vídeo não tem tema
+     claro — vivem no :root, nunca no bloco dark. Prefixo video- para não
+     colidir com os grupos surface e fg do tema web. Primeiro consumidor:
+     jumper-channel (frame preset gerado). */
+  --video-canvas: #080807;   /* fundo de frame — mais fundo que --jumper-black */
+  --video-ink:    #f1ecdf;   /* texto principal sobre canvas */
+  --video-muted:  #9b958a;   /* texto secundário/labels sobre canvas */
+  --video-panel:  #151411;   /* superfície de painel/card sobre canvas */
+
+  /* ---------- Foreground / surfaces (light is default) ---------- */
+  --surface-page:         #ffffff;
+  --surface-page-inverse: #0a0a0a;
+  --surface-card:         #f7f7f7;
+  --surface-card-inverse: #1a1a1a;
+  --surface-muted:        #e2e4e9;
+  --surface-muted-inverse:#1a1a1a;
+
+  --fg:                #21272f;
+  --fg-inverse:        #ffffff;
+  --fg-muted:          #585e6b;
+  --fg-muted-inverse:  #a0a0a0;
+
+  --border:            #ccd0d7;
+  --border-inverse:    #333333;
+  --focus-ring:        0 0 0 2px rgba(250, 71, 33, 0.35);
+
+  /* ---------- Consumer aliases ----------
+     Flow/shadcn and the standalone deck adapter consume the same foundation
+     with different naming conventions. Aliases prevent local token forks. */
+  --background: var(--surface-page);
+  --card: var(--surface-card);
+  --foreground: var(--fg);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--fg-muted);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--fg);
+  --destructive: var(--error);
+
+  /* ---------- Type families ---------- */
+  --font-sans: "Haffer", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ---------- Type weights (variable axis) ---------- */
+  --w-light:    300;  /* @kind font */
+  --w-regular:  400;  /* @kind font */
+  --w-medium:   500;  /* @kind font */
+  --w-semibold: 600;  /* @kind font */
+  --w-bold:     700;  /* @kind font */
+  --w-black:    900;  /* @kind font */
+
+  /* ---------- Editorial / site scale ---------- */
+  --type-detail:    12px;
+  --type-body:      16px;
+  --type-lede:      20px;
+  --type-title:     58px;   /* section H2 */
+  --type-statement: 72px;   /* hero/manifesto */
+  --type-display:   92px;   /* display / deck cover */
+  --type-metric:   124px;   /* metric hero */
+
+  /* ---------- Product / app scale ---------- */
+  --ui-xs:    10px;
+  --ui-sm:    12px;
+  --ui-md:    14px;
+  --ui-lg:    16px;
+  --ui-title: 24px;
+
+  /* ---------- Spacing ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-30: 120px;
+
+  /* ---------- Layout ---------- */
+  --wrap:        1200px;
+  --wrap-wide:   1440px;
+  --page-pad:    clamp(24px, 4vw, 48px);
+  --section-pad: clamp(72px, 10vw, 120px);
+
+  /* ---------- Radius ---------- */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;   /* canonical for cards */
+  --radius-lg:   12px;
+  --radius-xl:   18px;  /* glass auth card */
+  --radius-pill: 999px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-deck: 0 24px 80px rgba(0, 0, 0, 0.42);
+
+  /* ---------- Motion ---------- */
+  --ease-jumper:   cubic-bezier(0.16, 1, 0.3, 1);  /* @kind other */
+  --duration-fast: 150ms;  /* @kind other */
+  --duration:      200ms;  /* @kind other */
+  --duration-slow: 300ms;  /* @kind other */
+}
+
+/* ==========================================================
+   3.3 — camadas novas, ao lado das antigas. Nada abaixo substitui um
+   token existente; a 4.0 decide o que sai. Fonte: revisão "Jumper
+   Visto de Dentro" (setembro de 2026).
+   ========================================================== */
+
+:root {
+  /* ---------- Neutro de um matiz ----------
+     Um só matiz (250°, o da prata oficial #c6cbd4), croma constante e
+     quase nulo, luminosidade em passos perceptuais. Substitui, na 4.0, a
+     escala --gray-* que alterna frio e quente. */
+  --neutro-950: oklch(0.13 0.008 250);
+  --neutro-900: oklch(0.20 0.010 250);
+  --neutro-800: oklch(0.27 0.012 250);
+  --neutro-700: oklch(0.36 0.012 250);
+  --neutro-600: oklch(0.46 0.012 250);
+  --neutro-500: oklch(0.56 0.012 250);
+  --neutro-400: oklch(0.67 0.012 250);
+  --neutro-300: oklch(0.76 0.012 250);
+  --neutro-200: oklch(0.84 0.012 250);   /* = prata oficial */
+  --neutro-150: oklch(0.89 0.010 250);
+  --neutro-100: oklch(0.93 0.008 250);
+  --neutro-050: oklch(0.97 0.005 250);
+
+  /* ---------- Tinta e linha ----------
+     Quatro tintas e duas linhas em currentColor: valem sobre preto e
+     sobre branco sem tema. Substituem os rgba de branco e preto soltos. */
+  --tinta-1: currentColor;                                        /* título, número, decisão */
+  --tinta-2: color-mix(in srgb, currentColor 84%, transparent);   /* parágrafo, chamada */
+  --tinta-3: color-mix(in srgb, currentColor 68%, transparent);   /* lede, apoio, nota */
+  --tinta-4: color-mix(in srgb, currentColor 50%, transparent);   /* rótulo, metadado */
+  --linha-1: color-mix(in srgb, currentColor 14%, transparent);   /* divisor, borda de painel */
+  --linha-2: color-mix(in srgb, currentColor 8%, transparent);    /* hover de linha, grade */
+
+  /* ---------- Vozes ----------
+     Cinco pesos da Haffer com nome. 700 e 850 são meio-passo óptico,
+     permitidos só em display. */
+  --voz-sussurro: 420;  /* o em dos títulos, a palavra secundária */
+  --voz-fala:     520;  /* corpo, navegação, tabela */
+  --voz-firme:    650;  /* eyebrow, botão, rótulo */
+  --voz-tese:     780;  /* statement, título, insight */
+  --voz-grito:    900;  /* display, métrica hero, capa */
+
+  /* ---------- Rótulo ----------
+     Um rastreio para toda caixa-alta pequena. O eyebrow mantém 0.18em por
+     ser o único com ponto. */
+  --rotulo-tracking: 0.14em;
+  --eyebrow-tracking: 0.18em;
+
+  /* ---------- Movimento ----------
+     Entrada em cascata: passo entre irmãos e duração de entrada.
+     A contagem do numeral tem tempo PRÓPRIO, e mais longo: um número que
+     conta no tempo de uma entrada não é lido, é um borrão. É o tempo que o
+     cânone de vídeo reserva ao papel `numeral` (video/CANON.md). */
+  --stagger:        70ms;
+  --duration-enter: 600ms;
+  --duration-conta: 1200ms;
+
+  /* ---------- Símbolo ----------
+     Citação: o símbolo atrás da bola do avatar. J a 0.88 do diâmetro,
+     deslocado 0.24 para fora; X centrado, bola cobrindo 0.60 da largura. */
+  --citacao-j-largura:   0.88;
+  --citacao-j-desloc:    0.24;
+  --citacao-x-cobertura: 0.60;
+  --simbolo-proporcao:   1.4936;  /* altura do J dividida pela largura */
+
+  /* ---------- Trama ----------
+     Três alturas do símbolo repetido; as pontas quase se encostam. */
+  --trama-sm: 22px;
+  --trama-md: 30px;
+  --trama-lg: 34px;
+}
+
+/* ==========================================================
+   3.4 — dispositivos como componentes. Tokens dos dispositivos novos
+   (expoente, contra, metric, quadro de vídeo). A paleta do vídeo é a da
+   3.2 (--video-canvas/ink/muted/panel). Continua aditivo. Fonte: revisão "Jumper Visto de Dentro",
+   Propostas 04, 05, 06 e 08.
+   ========================================================== */
+
+:root {
+  /* ---------- Símbolo em uso ----------
+     Proporção do X (altura sobre largura) e a escala do expoente:
+     o X no canto do número a 0.24 do corpo. */
+  --simbolo-x-proporcao: 0.8424;
+  --expoente-escala:     0.24;
+  --contra-x:            32px;   /* largura do X entre A e B */
+  --fundo-x-opacidade:   0.1;    /* o X atrás de um cruzamento */
+
+  /* ---------- Metric ----------
+     Quatro densidades e o hero. O tamanho é do valor; a anatomia não muda. */
+  --metric-faixa:    36px;
+  --metric-bloco:    40px;
+  --metric-painel:   40px;
+  --metric-destaque: 56px;
+  --metric-hero:     96px;
+
+  /* ---------- Os dois acentos (3.5) ----------
+     A casa tem duas cores de marca e cada tema decide o papel de cada uma.
+     APOIO é a cor que trabalha: abertura de seção, botão primário, sinal de
+     tendência, rótulo de marca, o ponto que afirma. TRAÇO é a cor que só
+     marca: sublinhado, filete, borda, régua — nunca preenchimento, nunca
+     texto (dispositivo .traco em ../ui/styles.css).
+
+     A troca não é gosto, é contraste medido. Sobre branco o laranja dá
+     3,51:1 e o roxo 6,37:1; sobre preto o laranja dá 5,65:1 e o roxo
+     3,11:1. Cada cor apoia no tema onde passa no critério de texto de
+     4,5:1 e vira traço no tema onde reprova. Traço não é texto, então o
+     critério de texto não se aplica a ele.
+
+     Componente nunca cita cor de marca: cita papel, e o tema resolve.
+     A cor de apoio continua rara, nos dois temas. */
+  --apoio: var(--jumper-purple);
+  --traco: var(--jumper-orange);
+
+  /* ---------- Aparelho (3.6) ----------
+     A moldura que mostra produto na tela. Proporções são especificação
+     pública de aparelho; o resto é desenho da casa: aro fino, halo
+     rebaixado, raio proporcional à largura. Sem entalhe, sem alto-falante,
+     sem botão físico. A altura sai da proporção, nunca de JS. */
+  --aparelho-celular-proporcao:   2.1667;  /* 19,5:9, altura sobre largura */
+  --aparelho-navegador-proporcao: 0.625;   /* 16:10 */
+  --aparelho-raio-fator:          0.145;   /* do raio sobre a largura, no celular */
+  --aparelho-moldura-fator:       0.046;   /* da borda de tela sobre a largura */
+  --aparelho-aro:                 1px;
+  --aparelho-halo:                4px;
+  --aparelho-chrome-altura:       34px;    /* barra do navegador; fixa, não escala */
+
+  /* ---------- Ficha (3.6) ----------
+     Largura padrão da coluna de chave. */
+  --ficha-coluna-chave: 200px;
+}
+
+/* ---------- Dark / inverse theme ---------- */
+[data-theme="dark"],
+.theme-dark {
+  --surface-page: #0a0a0a;
+  --surface-card: #1a1a1a;
+  --surface-muted:#1a1a1a;
+  --fg:           #ffffff;
+  --fg-muted:     #a0a0a0;
+  --border:       #333333;
+  --chart-body:   #1f1f21;
+  /* Os aliases de consumo precisam ser redeclarados aqui: uma custom
+     property com var() é resolvida onde é declarada, então os aliases do
+     :root ficariam claros num trecho escuro da página (3.3). */
+  --background: var(--surface-page);
+  --card: var(--surface-card);
+  --foreground: var(--fg);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--fg-muted);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--fg);
+  /* Os dois acentos trocam de lugar: no preto quem trabalha é o laranja e
+     quem só marca é o roxo (3.5). */
+  --apoio: var(--jumper-orange);
+  --traco: var(--jumper-purple);
+}
+
+/* ---------- Light / scoped theme ----------
+   O claro é o padrão do :root, mas um trecho claro DENTRO de uma página
+   escura precisa de um bloco próprio: custom property só é reposta onde é
+   declarada, e sem isto uma ilha clara herdaria os valores escuros do
+   ancestral (medido em 03/09/2026, ao ligar os dois acentos). Espelha o
+   :root nos tokens que o bloco escuro sobrescreve. */
+[data-theme="light"],
+.theme-light {
+  --surface-page: #ffffff;
+  --surface-card: #f7f7f7;
+  --surface-muted:#e2e4e9;
+  --fg:           #21272f;
+  --fg-muted:     #585e6b;
+  --border:       #ccd0d7;
+  --chart-body:   #e8eaee;
+  --background: var(--surface-page);
+  --card: var(--surface-card);
+  --foreground: var(--fg);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--fg-muted);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--fg);
+  /* os dois acentos voltam ao papel do claro */
+  --apoio: var(--jumper-purple);
+  --traco: var(--jumper-orange);
+}
+
+/* ---------- Minimal theme (3.12) ---------- */
+[data-theme="minimal"],
+.theme-minimal {
+  /* O terceiro tema da casa: editorial técnico, para painéis e documentos de
+     trabalho (referência: ReelStack "The Make"). Chão cinza NEUTRO — sem o
+     matiz frio da prata, que no chão inteiro lê como azulado —, cartão branco,
+     tinta preta, canto reto, nenhuma sombra. Quem trabalha é a TINTA (botão
+     primário preto, link sublinhado); o laranja fica só como traço — filete,
+     marcador, sobrelinha. Espelha os tokens que os blocos escuro e claro
+     sobrescrevem, e zera raio e sombra: é a forma, mais que a cor, que separa
+     este tema dos outros dois. */
+  --surface-page: #f5f5f4;
+  --surface-card: #ffffff;
+  --surface-muted:#ebebea;
+  --fg:           #111111;
+  --fg-muted:     #5f5f5c;
+  --border:       #dcdcda;
+  --chart-body:   #ebebea;
+  --background: var(--surface-page);
+  --card: var(--surface-card);
+  --foreground: var(--fg);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--fg-muted);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--fg);
+  --apoio: #111111;
+  --traco: var(--jumper-orange);
+  --focus-ring: 0 0 0 2px var(--jumper-orange);
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+/* ==========================================================
+   Semantic type roles. Use these classes instead of one-off
+   font-size declarations whenever possible.
+   ========================================================== */
+
+html {
+  color: var(--fg);
+  background: var(--surface-page);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+
+::selection {
+  background: rgba(250, 71, 33, 0.35);
+  color: #ffffff;
+}
+
+/* Eyebrow — orange caps label that opens every section */
+.type-eyebrow,
+.eyebrow {
+  color: var(--jumper-orange);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 650;
+}
+
+/* Display — deck cover / metric hero */
+.type-display {
+  font-size: var(--type-display);
+  line-height: 0.96;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 850;
+}
+
+/* Statement — hero manifesto */
+.type-statement {
+  font-size: var(--type-statement);
+  line-height: 1.02;
+  font-variation-settings: "wght" 780;
+}
+
+/* Title — section H2 */
+.type-title,
+h1, h2 {
+  font-size: var(--type-title);
+  line-height: 1.04;
+  font-variation-settings: "wght" 700;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.type-metric {
+  font-size: var(--type-metric);
+  line-height: 0.92;
+  font-variation-settings: "wght" 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lede — long-form intro paragraph */
+.type-lede {
+  color: var(--fg-muted);
+  font-size: var(--type-lede);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Body */
+p { margin: 0 0 1em; line-height: 1.55; }
+.muted { color: var(--fg-muted); }
+
+/* Mono — numbers, indexed lists, technical metadata */
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  font-variation-settings: "wght" 520;
+}
+
+/* Rótulo — a caixa-alta pequena única do sistema (3.3) */
+.label {
+  font-size: 11px;
+  letter-spacing: var(--rotulo-tracking);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--tinta-4);
+  font-variation-settings: "wght" var(--voz-firme);
+}
+
+/* Vozes — peso pelo nome (3.3) */
+.voz-sussurro { font-variation-settings: "wght" var(--voz-sussurro); }
+.voz-fala     { font-variation-settings: "wght" var(--voz-fala); }
+.voz-firme    { font-variation-settings: "wght" var(--voz-firme); }
+.voz-tese     { font-variation-settings: "wght" var(--voz-tese); }
+.voz-grito    { font-variation-settings: "wght" var(--voz-grito); }
+
+/* Tintas — cor do texto em relação ao currentColor do contexto (3.3) */
+.tinta-2 { color: var(--tinta-2); }
+.tinta-3 { color: var(--tinta-3); }
+.tinta-4 { color: var(--tinta-4); }
+
+/* Número hero — proporcional; tabular só onde há coluna (3.3) */
+.numero-hero {
+  font-variant-numeric: proportional-nums lining-nums;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wght" var(--voz-grito);
+  white-space: nowrap;
+}
+
+/* Editorial helper: secondary words inside titles fade to 48% */
+.type-display em,
+.type-statement em,
+.type-title em,
+h1 em, h2 em {
+  color: color-mix(in srgb, currentColor 48%, transparent);
+  font-style: normal;
+  font-variation-settings: "wght" 420;
+}
+
+/* Responsive type — collapse for narrow viewports */
+@media (max-width: 760px) {
+  :root {
+    --type-lede:     18px;
+    --type-title:    40px;
+    --type-display:  58px;
+    --type-statement:46px;
+    --type-metric:   72px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --type-title:    72px;
+    --type-display:  112px;
+    --type-statement:86px;
+    --type-metric:   156px;
+  }
+}
+
+</style>
+<style>
+/* ==========================================================
+   Jumper Design System — promoted component patterns
+   Foundation tokens come from ../colors_and_type.css (load it first).
+   ========================================================== */
+
+body {
+  background: var(--surface-page);
+  color: var(--fg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+
+.wrap-wide {
+  max-width: var(--wrap-wide);
+}
+
+.section {
+  position: relative;
+  padding: var(--section-pad) 0;
+}
+
+.section-dark {
+  background: #000000;
+  color: #ffffff;
+}
+
+.section-light {
+  background: #ffffff;
+  color: #181818;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: end;
+    gap: var(--space-16);
+  }
+}
+
+.section-title {
+  max-width: 18ch;
+  margin: 0;
+  color: currentColor;
+  font-size: var(--type-title);
+  line-height: 1.04;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 760;
+  text-wrap: balance;
+}
+
+.section-title em {
+  color: color-mix(in srgb, currentColor 48%, transparent);
+  font-style: normal;
+  font-variation-settings: "wght" 420;
+}
+
+.section-lede {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--type-lede);
+  line-height: 1.45;
+}
+
+.section-dark .section-lede,
+.theme-dark .section-lede {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: var(--apoio);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 650;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 14px;
+  font-variation-settings: "wght" 650;
+  line-height: 1;
+  transition: background var(--duration) var(--ease-jumper), border-color var(--duration) var(--ease-jumper), color var(--duration) var(--ease-jumper);
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-primary {
+  background: var(--apoio);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  /* clareia a cor de APOIO do tema corrente. Um token não serviria: custom
+     property com var() resolve onde é declarada e congelaria no valor do
+     :root (mesma armadilha documentada nos aliases da 3.3). */
+  background: color-mix(in srgb, var(--apoio) 86%, #ffffff);
+}
+
+.btn-dark {
+  background: #181818;
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background: #000000;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-ghost-light {
+  background: #ffffff;
+  border-color: var(--border);
+  color: #181818;
+}
+
+.btn-ghost-light:hover {
+  background: #f7f7f7;
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn-lg {
+  min-height: 52px;
+  padding: 0 24px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.site-header.light {
+  border-bottom-color: rgba(204, 208, 215, 0.82);
+  background: rgba(255, 255, 255, 0.92);
+  color: #181818;
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 24px;
+}
+
+.site-header__brand img {
+  height: 24px;
+  width: auto;
+}
+
+.site-header__nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+@media (min-width: 820px) {
+  .site-header__nav {
+    display: flex;
+  }
+}
+
+.site-header__nav a {
+  color: color-mix(in srgb, currentColor 68%, transparent);
+  font-size: 13px;
+  font-variation-settings: "wght" 520;
+  transition: color var(--duration) var(--ease-jumper);
+}
+
+.site-header__nav a:hover,
+.site-header__nav a[aria-current="page"] {
+  color: currentColor;
+}
+
+.manifesto-hero {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.manifesto-hero__witness {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.manifesto-hero__witness canvas,
+.manifesto-hero__witness img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.manifesto-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.56) 42%, rgba(0, 0, 0, 0.02) 76%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.42));
+}
+
+.manifesto-hero__inner {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding-top: 32px;
+  padding-bottom: 28px;
+}
+
+.manifesto-hero__bar,
+.manifesto-hero__rail {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.manifesto-hero__bar img {
+  height: clamp(32px, 4vw, 44px);
+  width: auto;
+}
+
+.manifesto-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 600;
+}
+
+.manifesto-hero__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--jumper-orange);
+}
+
+.manifesto-hero__index {
+  max-width: 28ch;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 520;
+}
+
+.manifesto-hero__index strong {
+  color: #ffffff;
+  font-variation-settings: "wght" 650;
+}
+
+.manifesto-hero__stage {
+  max-width: 1060px;
+  padding: 32px 0;
+}
+
+.manifesto-hero__title {
+  max-width: 22ch;
+  margin: 0;
+  color: #ffffff;
+  font-size: var(--type-statement);
+  line-height: 1.02;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 780;
+  text-wrap: balance;
+}
+
+.manifesto-hero__title em,
+.manifesto-hero__title mark {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.56);
+  font-style: normal;
+  font-variation-settings: "wght" 420;
+}
+
+.manifesto-hero__title::after {
+  content: ".";
+  color: var(--jumper-orange);
+}
+
+.manifesto-hero__claim {
+  max-width: 52ch;
+  margin: 28px 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: var(--type-lede);
+  line-height: 1.45;
+}
+
+.manifesto-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.manifesto-hero__rail {
+  align-items: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+}
+
+.manifesto-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.manifesto-hero__meta span span:first-child {
+  margin-right: 7px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.manifesto-hero__x img {
+  height: 14px;
+}
+
+.metric-hero {
+  display: grid;
+  min-height: 720px;
+  background: #000000;
+  color: #ffffff;
+}
+
+@media (min-width: 920px) {
+  .metric-hero {
+    grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.72fr);
+  }
+}
+
+.metric-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: clamp(40px, 7vw, 96px);
+}
+
+.metric-hero__title {
+  max-width: 10ch;
+  margin: 0;
+  font-size: var(--type-display);
+  line-height: 0.94;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 900;
+}
+
+.metric-hero__title span {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.metric-hero__lede {
+  max-width: 620px;
+  margin: 28px 0 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: var(--type-lede);
+  line-height: 1.32;
+}
+
+.metric-hero__visual {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  background: url("../assets/gradients/cuts/land-02.jpg") center / cover;
+}
+
+.metric-hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.06) 44%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+.signal-card {
+  position: absolute;
+  right: clamp(20px, 4vw, 40px);
+  bottom: clamp(20px, 4vw, 40px);
+  left: clamp(20px, 4vw, 40px);
+  padding: var(--space-6);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.86);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+}
+
+.signal-card__label {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 650;
+}
+
+.signal-card__value {
+  margin: 0;
+  font-size: var(--type-display);
+  line-height: 0.9;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 900;
+}
+
+.signal-card__value small {
+  color: var(--jumper-orange);
+  font-size: 0.34em;
+}
+
+.flow-auth {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.flow-auth.dark {
+  background: #000000;
+  color: #ffffff;
+}
+
+.flow-auth__gradient,
+.flow-auth__gradient canvas,
+.flow-auth__gradient img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flow-auth__gradient canvas,
+.flow-auth__gradient img {
+  object-fit: cover;
+}
+
+.flow-gradient-fallback {
+  background: url("../assets/gradients/cuts/land-03.jpg") center / cover;
+}
+
+.flow-auth__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flow-auth__overlay.light {
+  background: linear-gradient(110deg, rgba(255, 250, 244, 0.7) 0%, rgba(255, 250, 244, 0.4) 38%, rgba(255, 250, 244, 0.05) 100%);
+}
+
+.flow-auth__overlay.dark {
+  background: linear-gradient(110deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.05) 100%);
+}
+
+.flow-auth__topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 28px 36px 0;
+}
+
+.flow-auth__topbar img {
+  height: 22px;
+  width: auto;
+}
+
+.flow-auth__version {
+  color: rgba(20, 20, 20, 0.56);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.flow-auth.dark .flow-auth__version {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.flow-auth__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: calc(100vh - 80px);
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  padding: 20px 24px 56px;
+}
+
+@media (min-width: 980px) {
+  .flow-auth__body {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    padding: 20px 56px 56px;
+  }
+}
+
+.flow-auth__witness {
+  align-self: center;
+  max-width: 520px;
+}
+
+.flow-auth__kicker {
+  margin-bottom: 18px;
+  color: rgba(20, 20, 20, 0.55);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 650;
+}
+
+.flow-auth.dark .flow-auth__kicker {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.flow-auth__headline {
+  margin: 0;
+  color: currentColor;
+  font-size: 58px;
+  line-height: 1.02;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 820;
+}
+
+.flow-auth__headline span {
+  color: var(--jumper-orange);
+}
+
+.flow-auth__lede {
+  max-width: 460px;
+  margin: 22px 0 0;
+  color: rgba(20, 20, 20, 0.72);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.flow-auth.dark .flow-auth__lede {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.flow-auth__counters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: 36px;
+}
+
+.flow-auth__counter-label {
+  color: rgba(20, 20, 20, 0.55);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 650;
+}
+
+.flow-auth.dark .flow-auth__counter-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.flow-auth__counter-value {
+  margin-top: 6px;
+  color: currentColor;
+  font-variant-numeric: tabular-nums;
+  font-size: 40px;
+  line-height: 1;
+  font-variation-settings: "wght" 850;
+}
+
+.flow-auth__counter-sub {
+  margin-top: 6px;
+  color: rgba(20, 20, 20, 0.45);
+  font-size: 11px;
+}
+
+.flow-auth.dark .flow-auth__counter-sub {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.flow-auth__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+}
+
+.flow-auth__stats .flow-auth__counter-value {
+  font-size: 24px;
+  font-variation-settings: "wght" 760;
+}
+
+.flow-auth__card {
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border: 1px solid rgba(20, 20, 20, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #1a1a1a;
+  backdrop-filter: blur(18px);
+}
+
+.flow-auth.dark .flow-auth__card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+}
+
+.flow-auth__card-label {
+  color: var(--jumper-orange);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 760;
+}
+
+.flow-auth__card h2 {
+  margin: 10px 0 6px;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 760;
+}
+
+.flow-auth__card p {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.55);
+  font-size: 13px;
+}
+
+.flow-auth.dark .flow-auth__card p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.flow-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.flow-auth__field label {
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(20, 20, 20, 0.72);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 650;
+}
+
+.flow-auth.dark .flow-auth__field label {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.flow-auth__field input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  border-radius: 10px;
+  background: rgba(20, 20, 20, 0.04);
+  color: #1a1a1a;
+  padding: 0 12px;
+  outline: none;
+}
+
+.flow-auth.dark .flow-auth__field input {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.flow-auth__field input:focus {
+  border-color: rgba(250, 71, 33, 0.78);
+  box-shadow: var(--focus-ring);
+}
+
+.flow-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+  color: rgba(20, 20, 20, 0.4);
+  font-size: 11px;
+}
+
+.flow-auth.dark .flow-auth__divider {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.flow-auth__divider::before,
+.flow-auth__divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: rgba(20, 20, 20, 0.14);
+}
+
+.flow-auth.dark .flow-auth__divider::before,
+.flow-auth.dark .flow-auth__divider::after {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.flow-auth__bottom {
+  position: absolute;
+  left: 36px;
+  bottom: 24px;
+  z-index: 1;
+  color: rgba(20, 20, 20, 0.55);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.flow-auth.dark .flow-auth__bottom {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.case-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.case-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding: clamp(36px, 4.4vw, 56px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.case-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at left center, rgba(250, 71, 33, 0.06), transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-jumper);
+}
+
+.case-row:hover::before {
+  opacity: 1;
+}
+
+@media (min-width: 960px) {
+  .case-row {
+    grid-template-columns: 88px 1.3fr 0.8fr 150px;
+    gap: var(--space-12);
+    align-items: baseline;
+  }
+}
+
+.case-row__num,
+.indexed-list__num {
+  color: var(--jumper-orange);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  font-variation-settings: "wght" 520;
+}
+
+.case-row__client {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 520;
+}
+
+.case-row h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 650;
+  text-wrap: balance;
+}
+
+.case-row p {
+  max-width: 46ch;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.case-row__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.case-row__metric strong {
+  color: #ffffff;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 760;
+}
+
+.case-row__metric span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.case-row__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 560;
+  transition: color var(--duration) var(--ease-jumper), gap var(--duration) var(--ease-jumper);
+}
+
+.case-row:hover .case-row__action {
+  gap: 14px;
+  color: var(--jumper-orange);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.metric-tile {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--fg);
+}
+
+.metric-tile.dark {
+  border-color: var(--border-inverse);
+  background: var(--surface-card-inverse);
+  color: #ffffff;
+}
+
+.metric-tile__label {
+  color: var(--fg-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 700;
+}
+
+.metric-tile.dark .metric-tile__label {
+  color: var(--fg-muted-inverse);
+}
+
+.metric-tile__value {
+  margin-top: var(--space-5);
+  font-size: 64px;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  font-variation-settings: "wght" 900;
+  color: var(--fg);
+}
+
+.metric-tile.dark .metric-tile__value { color: #ffffff; }
+
+.metric-tile__note {
+  margin: var(--space-4) 0 0;
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.metric-tile.dark .metric-tile__note {
+  color: var(--fg-muted-inverse);
+}
+
+.metric-tile__trend {
+  margin-top: var(--space-4);
+  color: var(--success);
+  font-size: 12px;
+  font-variation-settings: "wght" 700;
+}
+
+.indexed-list {
+  border-top: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.indexed-list__item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+@media (min-width: 760px) {
+  .indexed-list__item {
+    grid-template-columns: 80px 1.05fr 1.35fr;
+    align-items: baseline;
+    gap: var(--space-12);
+  }
+}
+
+.indexed-list__item h3 {
+  margin: 0;
+  color: currentColor;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 650;
+  text-wrap: balance;
+}
+
+.indexed-list__item p {
+  grid-column: 2;
+  max-width: 54ch;
+  margin: 10px 0 0;
+  color: var(--fg-muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.section-dark .indexed-list__item p {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+@media (min-width: 760px) {
+  .indexed-list__item p {
+    grid-column: auto;
+    margin: 0;
+  }
+}
+
+.logo-rail {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+
+.logo-rail__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 6vw, 72px);
+  width: max-content;
+}
+
+.logo-rail__track img {
+  width: auto;
+  max-height: 32px;
+  opacity: 0.72;
+  filter: grayscale(1) contrast(1.08);
+}
+
+.cta-gradient {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(96px, 13vw, 160px) 0;
+  background: #000000;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.cta-gradient__bg,
+.cta-gradient__bg canvas,
+.cta-gradient__bg img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-gradient__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.56) 42%, rgba(0, 0, 0, 0.22) 75%, rgba(0, 0, 0, 0.46) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.5));
+}
+
+.cta-gradient__layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 920px) {
+  .cta-gradient__layout {
+    grid-template-columns: 1.28fr 0.9fr;
+    align-items: end;
+    gap: var(--space-20);
+  }
+}
+
+.cta-gradient h2 {
+  max-width: 18ch;
+  margin: 0;
+  color: #ffffff;
+  font-size: 58px;
+  line-height: 1.02;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 760;
+  text-wrap: balance;
+}
+
+.cta-gradient h2 em {
+  color: rgba(255, 255, 255, 0.55);
+  font-style: normal;
+  font-variation-settings: "wght" 420;
+}
+
+.cta-gradient p {
+  max-width: 44ch;
+  margin: 0 0 var(--space-6);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: #000000;
+  color: #ffffff;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border-inverse);
+  background: #000000;
+}
+
+.app-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.app-header img {
+  height: 20px;
+  width: auto;
+}
+
+.app-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.app-nav a {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  color: #9ba3b0;
+  font-size: 13px;
+  font-variation-settings: "wght" 520;
+}
+
+.app-nav a[aria-current="page"] {
+  background: rgba(250, 71, 33, 0.12);
+  color: var(--jumper-orange);
+}
+
+.app-card {
+  border: 1px solid var(--border-inverse);
+  border-radius: var(--radius-md);
+  background: #171718;
+  color: #ffffff;
+}
+
+.account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-5);
+}
+
+.account-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.account-card__name {
+  color: #ffffff;
+  font-size: 15px;
+  font-variation-settings: "wght" 650;
+}
+
+.account-card__meta {
+  margin-top: 3px;
+  color: #9ba3b0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.account-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.micro-metric__label {
+  color: #6b7280;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.micro-metric__value {
+  margin-top: 2px;
+  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: 0;
+  font-variation-settings: "wght" 760;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-variation-settings: "wght" 650;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background: color-mix(in srgb, var(--success) 15%, transparent);
+  color: var(--success);
+}
+
+.badge-warning {
+  background: color-mix(in srgb, var(--warning) 15%, transparent);
+  color: var(--warning);
+}
+
+.badge-error {
+  background: color-mix(in srgb, var(--error) 15%, transparent);
+  color: var(--error);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(63, 63, 65, 0.72);
+  text-align: left;
+}
+
+.data-table th {
+  color: #6b7280;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 560;
+}
+
+.data-table tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label {
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-variation-settings: "wght" 650;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: #181818;
+  padding: 11px 12px;
+  outline: none;
+  resize: vertical;
+}
+
+.theme-dark .field input,
+.theme-dark .field textarea,
+.section-dark .field input,
+.section-dark .field textarea {
+  border-color: var(--border-inverse);
+  background: #171718;
+  color: #ffffff;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(250, 71, 33, 0.78);
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 700px) {
+  .manifesto-hero__index,
+  .manifesto-hero__x {
+    display: none;
+  }
+
+  .manifesto-hero__title {
+    font-size: var(--type-statement);
+  }
+
+  .app-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .flow-auth__topbar {
+    padding: 24px 24px 0;
+  }
+
+  .flow-auth__headline {
+    font-size: 42px;
+  }
+
+  .flow-auth__card {
+    justify-self: stretch;
+    padding: 24px;
+  }
+
+  .flow-auth__bottom {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    padding: 0 24px 24px;
+  }
+
+  .case-row h3,
+  .indexed-list__item h3 {
+    font-size: 24px;
+  }
+
+  .case-row__metric strong {
+    font-size: 34px;
+  }
+
+  .metric-tile__value {
+    font-size: 48px;
+  }
+
+  .cta-gradient h2 {
+    font-size: 40px;
+  }
+}
+
+/* ==========================================================
+   3.6 — Ficha e Etiqueta. Vocabulário comum de UI: nenhum dos dois é
+   dispositivo de marca, então ficam fora do trecho extraído para vídeo.
+
+   Os dois leem --escala, como a conversa do vídeo já faz: são desenhados
+   para tela (12–15px) e um palco de deck a 1920 pede o dobro. Quem monta
+   slide põe --escala no contêiner e não reescreve tamanho nenhum. Achado no
+   retrofit do deck da Creamy, que é para isso que ele existe.
+   ========================================================== */
+
+/* @dispositivos:start
+   ==========================================================
+   Dispositivos de marca — 3.3, 3.4 e 3.6. O critério de entrada não é
+   marca contra interface: é se a coisa aparece na tela de um episódio.
+   Por isso Ficha e Etiqueta entram, mesmo sendo vocabulário de
+   interface. Este trecho é extraído, com os
+   tokens de que depende, para packages/ui/dispositivos.css
+   (scripts/extract-dispositivos.mjs), a folha que o jumper-channel e
+   qualquer peça de vídeo carregam sozinha, sem o resto do styles.css.
+   Regras do trecho:
+   - Só tokens e currentColor. Nenhum hex fora dos fallbacks de token.
+   - Símbolos e cortes entram por url() direto na regra (url() dentro de
+     custom property resolve pelo documento, não pela folha, e a máscara some).
+     O extrator reescreve os caminhos para assets/brand/… na folha de vídeo.
+   - Todo movimento tem duas formas: a do navegador (keyframes) e a do
+     vídeo (--fase, um número de 0 a 1 que o GSAP anima e o motor busca
+     frame a frame). A forma --fase nunca usa relógio nem loop infinito.
+   Tokens em ../foundations/tokens.css (seções 3.3 e 3.4).
+   ========================================================== */
+
+
+/* ---------- Ficha ----------
+   O par chave e valor de UM registro, em linhas com filete. Para várias
+   linhas do mesmo formato, com cabeçalho, o certo é .deck-data-table.
+
+   O estado nasce junto porque é o que deixa a ficha preencher AO VIVO numa
+   demo: a linha vira data-estado="novo" quando a pessoa responde. */
+.ficha {
+  margin: 0;
+  border-top: 1px solid var(--linha-1);
+}
+
+.ficha__linha {
+  display: grid;
+  grid-template-columns: var(--ficha-coluna-chave) minmax(0, 1fr);
+  gap: calc(20px * var(--escala, 1));
+  align-items: baseline;
+  padding: calc(12px * var(--escala, 1)) 0;
+  border-bottom: 1px solid var(--linha-1);
+  transition: color var(--duration) var(--ease-jumper);
+}
+
+.ficha__chave {
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  color: var(--tinta-4);
+}
+
+.ficha__valor {
+  margin: 0;
+  font-size: calc(15px * var(--escala, 1));
+  line-height: 1.4;
+  font-variation-settings: "wght" var(--voz-fala);
+}
+
+/* vazio: ainda não respondido */
+.ficha__linha[data-estado="vazio"] .ficha__valor { color: var(--tinta-4); }
+
+/* novo: acabou de chegar. Usa a cor de apoio do tema. */
+.ficha__linha[data-estado="novo"] .ficha__chave,
+.ficha__linha[data-estado="novo"] .ficha__valor { color: var(--apoio); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha__linha { transition: none; }
+}
+
+/* ---------- Etiqueta ----------
+   A pílula que NOMEIA: evento, segmento, atributo, canal. Quem JULGA é o
+   .report-status (StatusBadge). Sem preenchimento: a cor de apoio entra só
+   no destaque, e continua rara. */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7px * var(--escala, 1));
+  padding: calc(5px * var(--escala, 1)) calc(12px * var(--escala, 1));
+  border: 1px solid var(--linha-1);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--escala, 1));
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--tinta-3);
+  white-space: nowrap;
+}
+
+/* O estado vazio: a etiqueta que o sistema AINDA não preencheu ("nenhuma
+   ainda"). Nasceu no retrofit do deck da Creamy, que precisou dela e não
+   achou — antes disso quem montava slide escrevia cinza na mão. Só o
+   contorno recua; o texto continua legível, porque vazio não é ilegível. */
+.etiqueta--apagada {
+  border-style: dashed;
+  /* --linha-1 e não --linha-2: a 8% o tracejado sumia no quadro escuro e a etiqueta apagada
+     virava texto solto (visto no PNG). Vazio não é ilegível, e uma etiqueta sem contorno
+     deixa de ser etiqueta. */
+  border-color: var(--linha-1);
+  color: var(--tinta-4);
+}
+
+.etiqueta__destaque {
+  color: var(--apoio);
+  font-weight: 600;
+}
+
+
+/* ---------- Ponto ----------
+   Um gesto, seis empregos: afirma (título), ordena (lista), sinaliza
+   (status), espera (respira), situa (trilho) e conta (selo).
+   Laranja quando afirma; cinza quando espera. */
+.ponto {
+  /* O TAMANHO e a AMPLITUDE do respiro eram fixos na regra, e num quadro de
+     1920x1080 um ponto de 6 px é pequeno demais para ser o respiro de um hold
+     (lacuna aberta na 3.9.0, fechada aqui). Agora os dois são variáveis com o
+     mesmo default de antes, e o ponto mede pela escala de vídeo como .etiqueta
+     e .metric: fora do .quadro a escala é 1 e nada muda. */
+  --ponto-tamanho: 6px;
+  --ponto-amplitude: 0.7;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: calc(var(--ponto-tamanho) * var(--escala, 1));
+  height: calc(var(--ponto-tamanho) * var(--escala, 1));
+  border-radius: var(--radius-pill);
+  background: var(--apoio);
+  vertical-align: middle;
+}
+
+.ponto--espera { background: var(--tinta-4); }
+.ponto--status { --ponto-tamanho: 9px; background: var(--tinta-4); }
+.ponto--status[data-status="positive"] { background: var(--success); }
+.ponto--status[data-status="warning"]  { background: var(--warning); }
+.ponto--status[data-status="negative"] { background: var(--error); }
+.ponto--status[data-status="info"]     { background: var(--info); }
+
+.ponto--respira {
+  --ponto-tamanho: 10px;
+  animation: ponto-respira 1.6s var(--ease-jumper) infinite;
+}
+
+@keyframes ponto-respira {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.7); opacity: 0.55; }
+}
+
+/* Vídeo: o mesmo respiro, dirigido por --fase (0→1 é um ciclo). */
+.ponto--fase {
+  --pulso: calc(0.5 - 0.5 * cos(var(--fase, 0) * 1turn));
+  animation: none;
+  transform: scale(calc(1 + var(--ponto-amplitude) * var(--pulso)));
+  opacity: calc(1 - 0.64 * var(--ponto-amplitude) * var(--pulso));
+}
+
+.ponto--conta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ponto-trilho { display: flex; align-items: center; gap: 10px; }
+.ponto-trilho .ponto { background: var(--linha-1); }
+.ponto-trilho .ponto.feito { background: var(--tinta-4); }
+.ponto-trilho .ponto.agora { width: 8px; height: 8px; background: var(--apoio); }
+
+/* Título que termina no ponto: <h1>Mídia que decide<span class="ponto-final"></span></h1> */
+.ponto-final::after { content: "."; color: var(--apoio); }
+
+/* Lista ordenada pelo ponto */
+.lista-ponto { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.lista-ponto > li { display: flex; align-items: center; gap: 12px; }
+.lista-ponto > li::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--apoio); flex: 0 0 auto; }
+
+/* ---------- Aparelho ----------
+   A moldura que mostra produto na tela: celular e navegador, com a tela
+   como slot. Desenhada em CSS, nunca gerada em imagem nem importada de
+   biblioteca de skins — o bundle embute todo asset no standalone que vai
+   por WhatsApp. Da biblioteca do gênero aproveitamos só as proporções.
+
+   Aro fino, halo rebaixado, raio proporcional à largura. Sem entalhe, sem
+   alto-falante, sem botão físico, sem sombra dramática. A altura sai de
+   aspect-ratio; nunca de JS. Largura pela variável, e o raio e a borda de
+   tela escalam junto. */
+.aparelho {
+  --aparelho-largura: 300px;
+  width: var(--aparelho-largura);
+  max-width: 100%;
+  background: var(--surface-page);
+  border: var(--aparelho-aro) solid var(--linha-1);
+  box-shadow: 0 0 0 var(--aparelho-halo) color-mix(in srgb, currentColor 5%, transparent);
+  overflow: hidden;
+}
+
+.aparelho--celular {
+  aspect-ratio: 1 / var(--aparelho-celular-proporcao);
+  border-radius: calc(var(--aparelho-largura) * var(--aparelho-raio-fator));
+  padding: calc(var(--aparelho-largura) * var(--aparelho-moldura-fator));
+}
+
+.aparelho--navegador {
+  aspect-ratio: 1 / var(--aparelho-navegador-proporcao);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+}
+
+/* barra do navegador: três furos e o endereço. Altura fixa — barra de
+   janela não escala com a largura da janela. */
+.aparelho__chrome {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--escala, 1));
+  flex: 0 0 auto;
+  height: calc(var(--aparelho-chrome-altura) * var(--escala, 1));
+  padding: 0 calc(14px * var(--escala, 1));
+  border-bottom: 1px solid var(--linha-1);
+}
+
+.aparelho__pontos { display: flex; gap: calc(5px * var(--escala, 1)); flex: 0 0 auto; }
+.aparelho__pontos i {
+  display: block;
+  width: calc(7px * var(--escala, 1));
+  height: calc(7px * var(--escala, 1));
+  border: 1px solid var(--linha-1);
+  border-radius: var(--radius-pill);
+}
+
+.aparelho__url {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  color: var(--tinta-4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* a tela é o slot: print, vídeo, canvas ou HTML vivo */
+.aparelho__tela {
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-card);
+}
+
+.aparelho--celular .aparelho__tela {
+  /* raio interno = externo menos a moldura, senão a tela sobra no canto */
+  border-radius: calc(var(--aparelho-largura) * (var(--aparelho-raio-fator) - var(--aparelho-moldura-fator)));
+}
+
+.aparelho__tela > img,
+.aparelho__tela > video,
+.aparelho__tela > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Traço ----------
+   O acento que só marca, nunca preenche e nunca vira cor de texto.
+   Recebe --traco, que é a cor de marca que NÃO apoia neste tema: roxo
+   sobre preto, laranja sobre branco. Como traço não é texto, o critério
+   de contraste de texto não se aplica, e por isso a mesma cor que
+   reprovaria escrita aqui é legível. Regra fechada em 03/09/2026. */
+.traco {
+  border-bottom: 3px solid var(--traco);
+  padding-bottom: 3px;
+}
+
+/* filete lateral de um bloco: leitura, citação de apoio, painel */
+.traco--lado {
+  border-bottom: 0;
+  border-left: 3px solid var(--traco);
+  padding: 0 0 0 18px;
+}
+
+/* régua solta: abre capítulo, separa seção */
+.traco--regua {
+  display: block;
+  width: 44px;
+  height: 3px;
+  border: 0;
+  padding: 0;
+  background: var(--traco);
+}
+
+/* ---------- Citação ----------
+   O símbolo atrás da bola do avatar. A posição decide o símbolo:
+   à esquerda o J esquerdo (abre), à direita o J direito (fecha), ao
+   centro o X. Branco por padrão; --gradiente para peça de marca.
+   Pessoa nunca é recortada: entra na bola, o símbolo fica atrás.
+   Medidas em tokens: J a 0.88 do diâmetro, deslocado 0.24 para fora;
+   X centrado, bola cobrindo 0.60 da largura.
+
+   ESCALA DE VÍDEO. As medidas deste dispositivo são multiplicadas por
+   `var(--escala, 1)`, o mesmo tratamento que .etiqueta, .ficha e .balao já
+   tinham. FORA do .quadro a escala é 1 e nada muda — deck, report e site
+   renderizam exatamente como antes. DENTRO dele a escala é a da marca (a
+   ficha do canal declara 2.2), e sem isso o rótulo de um numeral saía a 11 px
+   num quadro de 1920×1080: abaixo de qualquer piso de leitura em vídeo
+   (issue #40 do jumper-channel). */
+.citacao {
+  --citacao-d: calc(152px * var(--escala, 1));   /* diâmetro da bola; escala com o quadro */
+  --citacao-fundo: var(--surface-page-inverse);     /* cor do filete entre bola e símbolo */
+  --citacao-cor: currentColor;              /* cor do símbolo no modo padrão */
+  display: flex;
+  align-items: center;
+  gap: calc(20px * var(--escala, 1));
+}
+
+.citacao--direita { flex-direction: row-reverse; text-align: right; }
+.citacao--centro { flex-direction: column; text-align: center; gap: calc(14px * var(--escala, 1)); }
+
+.citacao__avatar {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--citacao-d);
+  height: var(--citacao-d);
+}
+
+/* margem para o símbolo que sai da bola */
+.citacao--esquerda .citacao__avatar { margin: calc(var(--citacao-d) * 0.16) 0 calc(var(--citacao-d) * 0.16) calc(var(--citacao-d) * 0.2); }
+.citacao--direita  .citacao__avatar { margin: calc(var(--citacao-d) * 0.16) calc(var(--citacao-d) * 0.2) calc(var(--citacao-d) * 0.16) 0; }
+.citacao--centro   .citacao__avatar { margin: calc(var(--citacao-d) * 0.12) calc(var(--citacao-d) * 0.34); }
+
+.citacao__simbolo {
+  position: absolute;
+  top: 50%;
+  background-color: var(--citacao-cor);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.citacao--esquerda .citacao__simbolo,
+.citacao--direita .citacao__simbolo {
+  width: calc(var(--citacao-d) * var(--citacao-j-largura));
+  height: calc(var(--citacao-d) * var(--citacao-j-largura) * var(--simbolo-proporcao));
+  transform: translateY(-50%);
+}
+
+.citacao--esquerda .citacao__simbolo {
+  left: calc(50% - var(--citacao-d) * var(--citacao-j-desloc) - var(--citacao-d) * var(--citacao-j-largura) / 2);
+  -webkit-mask-image: url("../assets/logos/symbol-j.svg");
+  mask-image: url("../assets/logos/symbol-j.svg");
+}
+
+.citacao--direita .citacao__simbolo {
+  left: calc(50% + var(--citacao-d) * var(--citacao-j-desloc) - var(--citacao-d) * var(--citacao-j-largura) / 2);
+  -webkit-mask-image: url("../assets/logos/symbol-j-direito.svg");
+  mask-image: url("../assets/logos/symbol-j-direito.svg");
+}
+
+.citacao--centro .citacao__simbolo {
+  left: 50%;
+  width: calc(var(--citacao-d) / var(--citacao-x-cobertura));
+  height: calc(var(--citacao-d) / var(--citacao-x-cobertura) * var(--simbolo-x-proporcao));
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: url("../assets/logos/symbol-x.svg");
+  mask-image: url("../assets/logos/symbol-x.svg");
+}
+
+.citacao--gradiente .citacao__simbolo {
+  background-color: transparent;
+  background-image: url("../assets/gradients/cuts/land-02.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.citacao__bola {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card-inverse);
+  box-shadow: 0 0 0 calc(var(--citacao-d) * 0.04) var(--citacao-fundo);
+}
+
+.citacao__bola img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.3);          /* rosto maior dentro da bola */
+  transform-origin: 50% 38%;      /* origem nos olhos */
+}
+
+.citacao__quem {
+  display: block;
+  margin-bottom: calc(8px * var(--escala, 1));
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: var(--rotulo-tracking);
+  text-transform: uppercase;
+  color: var(--tinta-4);
+  font-variation-settings: "wght" 500;
+}
+
+.citacao--direita .citacao__quem { margin: calc(8px * var(--escala, 1)) 0 0; }
+
+.citacao__fala {
+  margin: 0;
+  max-width: 22ch;
+  font-size: calc(28px * var(--escala, 1));
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wght" var(--voz-fala);
+  text-wrap: balance;
+}
+
+/* a FONTE da citação: onde a fala foi dita. O cânone § citacao a pede, e uma citação sem
+   origem é atribuição pela metade. Mono, tinta de metadado — nunca do tamanho da fala. */
+.citacao__fonte {
+  display: block;
+  margin-top: calc(12px * var(--escala, 1));
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tinta-4);
+}
+
+.citacao__fala strong { font-variation-settings: "wght" var(--voz-tese); }
+.citacao__fala em { font-style: normal; color: var(--tinta-4); font-variation-settings: "wght" var(--voz-sussurro); }
+
+/* ---------- Janela em J ----------
+   Recorta só imagem sem rosto: capa, hero, líder do ranking.
+   --direita usa o J direito (a metade que fecha). */
+.janela-j {
+  overflow: hidden;
+  aspect-ratio: 285.301 / 426.145;
+  background: var(--surface-card-inverse);
+  -webkit-mask-image: url("../assets/logos/symbol-j.svg");
+  mask-image: url("../assets/logos/symbol-j.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.janela-j--direita {
+  -webkit-mask-image: url("../assets/logos/symbol-j-direito.svg");
+  mask-image: url("../assets/logos/symbol-j-direito.svg");
+}
+
+.janela-j > img, .janela-j > video, .janela-j > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Trama ----------
+   O X repetido, pontas quase se encostando. Só o símbolo repete; a
+   wordmark nunca. Sempre uma cor sobre o canvas.
+
+   REGRA DE USO (fechada em 03/09/2026, depois do showcase 3.4 do channel):
+   a trama é faixa fina, rodapé ou detalhe de borda — nunca campo grande.
+   NUNCA atrás de texto ou de wordmark da mesma cor: o desenho briga com a
+   letra e as duas somem. Havendo conteúdo por perto, a tinta cai para
+   --tinta-4 ou --linha-2. Alturas: --sm e --md em faixa; --lg só em coluna
+   estreita. O atalho com os defaults certos é .trama--rodape. */
+.trama {
+  --trama-cor: currentColor;
+  --trama-h: var(--trama-md);
+  background-color: var(--trama-cor);
+  -webkit-mask-image: url("../assets/logos/symbol-x-tile.svg");
+  mask-image: url("../assets/logos/symbol-x-tile.svg");
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: auto var(--trama-h);
+  mask-size: auto var(--trama-h);
+}
+
+.trama--sm { --trama-h: var(--trama-sm); }
+.trama--lg { --trama-h: var(--trama-lg); }
+.trama--espera { opacity: 0.09; }
+
+/* Faixa horizontal: pontas dissolvidas, como o trilho de logos. */
+.trama--faixa {
+  -webkit-mask-image: url("../assets/logos/symbol-x-tile.svg"), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: url("../assets/logos/symbol-x-tile.svg"), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-size: auto var(--trama-h), 100% 100%;
+  mask-size: auto var(--trama-h), 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.trama--corre { animation: trama-corre 2.6s linear infinite; }
+
+@keyframes trama-corre {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to   { -webkit-mask-position: 0 var(--trama-h); mask-position: 0 var(--trama-h); }
+}
+
+/* Rodapé: a trama como detalhe, que é o uso que funciona. Uma ou duas
+   fileiras baixas, tinta rebaixada, pontas dissolvidas. */
+.trama--rodape {
+  --trama-h: var(--trama-sm);
+  height: calc(var(--trama-sm) * 2);
+  opacity: 0.5;
+  -webkit-mask-image: url("../assets/logos/symbol-x-tile.svg"), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: url("../assets/logos/symbol-x-tile.svg"), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-size: auto var(--trama-h), 100% 100%;
+  mask-size: auto var(--trama-h), 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Vídeo: --fase 0→1 desloca um símbolo inteiro; anime --fase de 0 a N.
+
+   DUAS posições, e não uma. Em .trama--faixa e .trama--rodape a máscara tem
+   DUAS camadas — o ladrilho do X e o gradiente que dissolve as pontas —, e uma
+   `mask-position` só valia para as duas: acima de ~1 de --fase o gradiente
+   saía do elemento e a trama sumia inteira (medido em --fase 2,2 pelo canal,
+   sketch do f09/B34 do episódio `fabrica-videos`, contra o DS 3.7.2). A
+   camada 1 anda; a camada 2 fica parada. Numa trama de UMA camada o segundo
+   valor é simplesmente ignorado. */
+.trama--fase {
+  animation: none;
+  -webkit-mask-position: 0 calc(var(--trama-h) * var(--fase, 0)), 0 0;
+  mask-position: 0 calc(var(--trama-h) * var(--fase, 0)), 0 0;
+}
+
+/* ---------- Cascata ----------
+   Uma entrada só, em cascata: passo entre irmãos, mesma curva.
+   Finita e com fill both: o motor de vídeo infere a duração sozinho. */
+.cascata > * { animation: cascata-entra var(--duration-enter) var(--ease-jumper) both; }
+.cascata > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+.cascata > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+.cascata > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+.cascata > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+.cascata > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+.cascata > :nth-child(7) { animation-delay: calc(var(--stagger) * 6); }
+.cascata > :nth-child(8) { animation-delay: calc(var(--stagger) * 7); }
+.cascata > :nth-child(9) { animation-delay: calc(var(--stagger) * 8); }
+.cascata > :nth-child(10) { animation-delay: calc(var(--stagger) * 9); }
+.cascata > :nth-child(11) { animation-delay: calc(var(--stagger) * 10); }
+.cascata > :nth-child(12) { animation-delay: calc(var(--stagger) * 11); }
+
+@keyframes cascata-entra {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Vídeo: a mesma entrada, sem keyframe. Cada filho lê o PRÓPRIO --fase e o
+   escalonamento vive no GSAP, com stagger. É o que torna a cascata segura
+   quando o motor divide os frames entre workers: keyframe finito recomeça
+   na carga de cada worker, --fase não (defeito 18 do motor, medido pelo
+   channel em 03/09/2026).
+
+     gsap.to("#cena .cascata--fase > *",
+             { "--fase": 1, duration: 0.6, stagger: 0.07, ease: "power2.out" }) */
+.cascata--fase > * {
+  animation: none;
+  opacity: var(--fase, 1);
+  transform: translateY(calc((1 - var(--fase, 1)) * 12px));
+}
+
+/* ---------- Revela ----------
+   Corte dirigido por --fase para qualquer bloco (gráfico, foto, painel):
+   0 escondido, 1 inteiro. É a forma seekável de "o gráfico entra". */
+.revela { clip-path: inset(0 calc((1 - var(--fase, 1)) * 100%) 0 0); }
+.revela--baixo { clip-path: inset(calc((1 - var(--fase, 1)) * 100%) 0 0 0); }
+.revela--cima { clip-path: inset(0 0 calc((1 - var(--fase, 1)) * 100%) 0); }
+.revela--esquerda { clip-path: inset(0 0 0 calc((1 - var(--fase, 1)) * 100%)); }
+.revela--fade { opacity: var(--fase, 1); clip-path: none; }
+
+/* ---------- Expoente ----------
+   O X como potência: no canto superior direito do número, a 0.24 do
+   corpo. Só em métrica hero e capa; no texto corrido o × tipográfico
+   continua. Nunca com menos de 20px de altura. */
+.expoente {
+  position: relative;
+  display: inline-block;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: proportional-nums lining-nums;
+  font-variation-settings: "wght" var(--voz-grito);
+  white-space: nowrap;
+}
+
+.expoente__x {
+  position: absolute;
+  top: 0.03em;
+  right: calc(-1 * var(--expoente-escala) * 1em / var(--simbolo-x-proporcao) - 0.06em);
+  height: calc(var(--expoente-escala) * 1em);
+  width: calc(var(--expoente-escala) * 1em / var(--simbolo-x-proporcao));
+  background: currentColor;
+  -webkit-mask-image: url("../assets/logos/symbol-x.svg");
+  mask-image: url("../assets/logos/symbol-x.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* número + rótulo: coluna que não estica o número (senão o X foge para a borda) */
+.expoente-bloco { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+
+/* espaço à direita para o expoente não invadir o vizinho */
+.expoente { margin-right: calc(var(--expoente-escala) * 1em / var(--simbolo-x-proporcao) + 0.06em); }
+
+/* ---------- Contra ----------
+   Par de comparação: o X entre A e B, centrado na altura do número,
+   mesmo respiro dos dois lados. O "antes" fala mais baixo. */
+.contra {
+  /* ESCALA DE VÍDEO: o mesmo tratamento de .metric e .citacao. A 3.9.0 deixou
+     .contra medindo em pixel de site, e com a escala da marca (2.2) o rótulo
+     saía a 12 px num quadro de 1920x1080 — abaixo do piso de leitura (lacuna
+     do GAPS, fechada na 3.10.0). Fora do .quadro a escala é 1 e nada muda. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: calc(24px * var(--escala, 1));
+  align-items: center;
+}
+
+.contra__lado { display: flex; flex-direction: column; gap: calc(8px * var(--escala, 1)); min-width: 0; }
+.contra__lado--antes { text-align: right; align-items: flex-end; }
+.contra__lado--depois { text-align: left; align-items: flex-start; }
+
+.contra__rotulo {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: calc(12px * var(--escala, 1));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-4);
+}
+
+.contra__valor {
+  font-size: calc(var(--contra-tamanho, 46px) * var(--escala, 1));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: proportional-nums lining-nums;
+  font-variation-settings: "wght" 850;
+  white-space: nowrap;
+}
+
+.contra__lado--antes .contra__valor { color: var(--tinta-4); }
+.contra__legenda { font-size: calc(13px * var(--escala, 1)); color: var(--tinta-4); }
+
+.contra__x {
+  width: calc(var(--contra-x) * var(--escala, 1));
+  height: calc(var(--contra-x) * var(--simbolo-x-proporcao) * var(--escala, 1));
+  margin-top: calc(var(--contra-tamanho, 46px) * var(--escala, 1) * 0.04);
+  background: currentColor;
+  -webkit-mask-image: url("../assets/logos/symbol-x.svg");
+  mask-image: url("../assets/logos/symbol-x.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ---------- Fundo em X ----------
+   Quando duas séries se cruzam, ou uma capa pede o símbolo presente:
+   o X atrás, esmaecido, grande o bastante para ser lido e discreto o
+   bastante para não competir. */
+.fundo-x { position: relative; }
+.fundo-x::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: var(--fundo-x-h, 96px);
+  width: calc(var(--fundo-x-h, 96px) / var(--simbolo-x-proporcao));
+  transform: translate(-50%, -50%);
+  background: currentColor;
+  opacity: var(--fundo-x-opacidade);
+  -webkit-mask-image: url("../assets/logos/symbol-x.svg");
+  mask-image: url("../assets/logos/symbol-x.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+.fundo-x > * { position: relative; }
+
+/* ---------- Conversa e balão ----------
+   O agente fala em balão, como no chat. Avatar na bola, meta em mono
+   com o ponto, fala em Haffer. --escala leva o mesmo desenho para o
+   quadro de vídeo (1.333 = 1920 sobre 1440). */
+.conversa {
+  /* --escala NÃO é redeclarada aqui: ela vem de quem envolve. Dentro do
+     .quadro vale 1.333 e a conversa sai na escala do vídeo; fora, o
+     fallback de 1 vale. Redeclarar aqui matava o 1.333 e os balões saíam a
+     18px num quadro de 1920 (achado do channel, 3.5). */
+  display: flex;
+  flex-direction: column;
+  gap: calc(14px * var(--escala, 1));
+  width: calc(660px * var(--escala, 1));
+  max-width: 100%;
+}
+
+.balao {
+  display: grid;
+  grid-template-columns: calc(44px * var(--escala, 1)) minmax(0, 1fr);
+  gap: calc(12px * var(--escala, 1));
+  align-items: end;
+}
+
+.balao__avatar {
+  width: calc(44px * var(--escala, 1));
+  height: calc(44px * var(--escala, 1));
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--balao-fundo, var(--surface-card-inverse));
+}
+
+.balao__avatar--vazio { background: transparent; }
+.balao__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.balao__meta {
+  display: flex;
+  align-items: center;
+  gap: calc(10px * var(--escala, 1));
+  margin: 0 0 calc(6px * var(--escala, 1)) 2px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-4);
+}
+
+.balao__meta .ponto { --ponto-tamanho: 6px; }
+.balao__hora { margin-left: auto; letter-spacing: 0.04em; text-transform: none; }
+
+.balao__fala {
+  display: inline-block;
+  max-width: calc(560px * var(--escala, 1));
+  padding: calc(14px * var(--escala, 1)) calc(18px * var(--escala, 1));
+  border-radius: calc(14px * var(--escala, 1)) calc(14px * var(--escala, 1)) calc(14px * var(--escala, 1)) calc(4px * var(--escala, 1));
+  background: var(--balao-fundo, var(--surface-card-inverse));
+  font-size: calc(22px * var(--escala, 1));
+  line-height: 1.3;
+  font-variation-settings: "wght" var(--voz-fala);
+  text-wrap: pretty;
+}
+
+.balao__fala strong { font-variation-settings: "wght" var(--voz-tese); }
+.balao__fala em { font-style: normal; color: var(--tinta-4); font-variation-settings: "wght" var(--voz-sussurro); }
+
+.balao--continua .balao__fala { font-size: calc(18px * var(--escala, 1)); }
+
+.balao--eu {
+  display: block;
+  align-self: flex-end;
+  max-width: calc(420px * var(--escala, 1));
+  padding: calc(12px * var(--escala, 1)) calc(16px * var(--escala, 1));
+  border-radius: calc(14px * var(--escala, 1)) calc(14px * var(--escala, 1)) calc(4px * var(--escala, 1)) calc(14px * var(--escala, 1));
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: calc(18px * var(--escala, 1));
+  line-height: 1.3;
+  font-variation-settings: "wght" var(--voz-fala);
+}
+
+.balao__digita {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6px * var(--escala, 1));
+  padding: calc(14px * var(--escala, 1)) calc(16px * var(--escala, 1));
+  border-radius: calc(14px * var(--escala, 1)) calc(14px * var(--escala, 1)) calc(14px * var(--escala, 1)) calc(4px * var(--escala, 1));
+  background: var(--balao-fundo, var(--surface-card-inverse));
+}
+
+.balao__digita i {
+  display: block;
+  width: calc(7px * var(--escala, 1));
+  height: calc(7px * var(--escala, 1));
+  border-radius: var(--radius-pill);
+  background: var(--tinta-4);
+  animation: balao-digita 1.4s var(--ease-jumper) infinite;
+}
+
+.balao__digita i:nth-child(2) { animation-delay: 0.18s; }
+.balao__digita i:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes balao-digita {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+
+/* Vídeo: os três pontos dirigidos por --fase (0→1 é um ciclo). */
+.balao--fase .balao__digita i {
+  --pulso: calc(0.5 - 0.5 * cos(var(--fase, 0) * 1turn));
+  animation: none;
+  transform: scale(calc(1 + 0.5 * var(--pulso)));
+  opacity: calc(0.55 + 0.45 * var(--pulso));
+}
+.balao--fase .balao__digita i:nth-child(2) { --pulso: calc(0.5 - 0.5 * cos((var(--fase, 0) - 0.13) * 1turn)); }
+.balao--fase .balao__digita i:nth-child(3) { --pulso: calc(0.5 - 0.5 * cos((var(--fase, 0) - 0.26) * 1turn)); }
+
+/* ---------- Quadro ----------
+   O palco de vídeo: 1920×1080 por padrão, fundo de fotografia com o
+   gradiente por cima, scrim para o texto, wordmark e meta nos cantos.
+   A paleta é a do vídeo editorial da 3.2 (--video-canvas/ink/muted/panel).
+   Dentro dele, conversa, citação e balão já saem na escala do vídeo. */
+.quadro {
+  --escala: 1.333;
+  --balao-fundo: var(--video-panel);
+  --citacao-fundo: var(--video-canvas);
+  /* A faixa que a legenda do episódio ocupa (y > 900 num quadro de 1080, a
+     medida do canal) e a amplitude do respiro do fundo. Ficam aqui, no palco,
+     porque é o palco que responde pelas duas — ver .quadro__legenda abaixo. */
+  --quadro-legenda-altura: 180px;
+  --quadro-fundo-amplitude: 0.03;
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--video-canvas);
+  color: var(--video-ink);
+  font-family: var(--font-sans);
+  isolation: isolate;
+}
+
+.quadro--vertical { width: 1080px; height: 1920px; }
+.quadro--quadrado { width: 1080px; height: 1080px; }
+
+.quadro__fundo { position: absolute; inset: 0; opacity: var(--quadro-fundo-opacidade, 0.62); }
+.quadro__fundo > img, .quadro__fundo > video, .quadro__fundo > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+  display: block;
+}
+
+.quadro__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--video-canvas) 94%, transparent) 0%, color-mix(in srgb, var(--video-canvas) 60%, transparent) 40%, color-mix(in srgb, var(--video-canvas) 10%, transparent) 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--video-canvas) 15%, transparent) 0%, transparent 40%, color-mix(in srgb, var(--video-canvas) 70%, transparent) 100%),
+    /* faixa superior: a wordmark e o meta moram aqui e o corte pode ser
+       claro justamente neste canto (achado do channel, 3.5) */
+    linear-gradient(180deg, color-mix(in srgb, var(--video-canvas) 78%, transparent) 0%, color-mix(in srgb, var(--video-canvas) 40%, transparent) 9%, transparent 16%);
+}
+
+.quadro__marca {
+  position: absolute;
+  top: 64px;
+  left: 80px;
+  height: 30px;
+  width: calc(30px * var(--wordmark-proporcao, 4.4));   /* 1879x427 do arquivo */
+  background: currentColor;
+  opacity: 0.92;
+  -webkit-mask-image: url("../assets/logos/wordmark-white.png");
+  mask-image: url("../assets/logos/wordmark-white.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+.quadro__meta {
+  position: absolute;
+  top: 64px;
+  right: 80px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--video-ink) 68%, transparent);
+}
+
+.quadro .conversa { position: absolute; left: 80px; bottom: 75px; }
+.quadro .balao__meta, .quadro .balao__digita i { color: var(--video-muted); }
+.quadro .balao__digita i { background: var(--video-muted); }
+
+/* O SLOT DA LEGENDA. Ele não desenha nada — e é por isso que não tem cor:
+   é reserva de espaço. A legenda de um episódio é queimada pelo canal (o
+   caption skin), não por este palco; o que o palco garante é que nenhum
+   conteúdo do quadro entra aqui, em quadro nenhum, inclusive durante as
+   entradas. O `check --caption-zone` do motor confere a mesma faixa. */
+.quadro__legenda {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 0;
+  height: var(--quadro-legenda-altura);
+  pointer-events: none;
+}
+
+/* Vídeo: o fundo respira por --fase — 0 é o enquadramento declarado, 1 é ele
+   --quadro-fundo-amplitude maior. Amplitude baixa de propósito: o palco é a
+   referência imóvel da peça, e quem escala é só o conteúdo do .quadro__fundo,
+   nunca o texto que está por cima. Sem keyframe e sem relógio: o mesmo --fase
+   dá sempre o mesmo quadro. */
+.quadro__fundo--fase > img,
+.quadro__fundo--fase > video,
+.quadro__fundo--fase > canvas {
+  transform: scale(calc(1 + var(--quadro-fundo-amplitude) * var(--fase, 0)));
+}
+
+/* ---------- Selo ----------
+   O ponto que conta vira selo sobre um ícone; o verificado laranja
+   marca a identidade aprovada. Sem número, é só um ponto. */
+.selo { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }
+
+.selo__conta {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--apoio);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.selo__icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  background: #000000;
+  color: #ffffff;
+}
+
+.selo__simbolo {
+  width: 48px;
+  height: calc(48px * var(--simbolo-x-proporcao));
+  background: currentColor;
+  -webkit-mask-image: url("../assets/logos/symbol-x.svg");
+  mask-image: url("../assets/logos/symbol-x.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.selo__verificado {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  color: var(--apoio);
+}
+
+/* O CARIMBO: a resposta desta marca ao papel `selo` do cânone (carimba autoria ou
+   fechamento). O `.selo` de cima é o contador sobre um ícone, que é outra coisa — os dois
+   compartilham a classe-raiz porque é ela que o cânone declara.
+
+   Caixa de contorno, mono em caixa alta, papel semântico na cor. Ele NÃO gira e NÃO pulsa:
+   o `rotate` do carimbo do fabrica-videos é inclinação estática do desenho, e o cânone pede
+   que o selo assente e pare. */
+.selo--carimbo {
+  gap: calc(10px * var(--escala, 1));
+  padding: calc(8px * var(--escala, 1)) calc(18px * var(--escala, 1));
+  border: calc(2px * var(--escala, 1)) solid currentColor;
+  border-radius: var(--radius-sm);
+  color: var(--tinta-3);
+  font-family: var(--font-mono);
+  font-size: calc(14px * var(--escala, 1));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.selo--carimbo[data-papel="accent"]  { color: var(--apoio); }
+.selo--carimbo[data-papel="success"] { color: var(--success); }
+.selo--carimbo[data-papel="warning"] { color: var(--warning); }
+.selo--carimbo[data-papel="error"]   { color: var(--error); }
+
+.selo__marca {
+  width: calc(12px * var(--escala, 1));
+  height: calc(12px * var(--escala, 1) * var(--simbolo-proporcao, 1.494));
+  flex: 0 0 auto;
+  background: currentColor;
+  -webkit-mask-image: url("../assets/logos/symbol-j.svg");
+  mask-image: url("../assets/logos/symbol-j.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.selo__texto { white-space: nowrap; }
+
+/* Vídeo: o selo ASSENTA — chega e para. Deslocamento curto e opacidade, sem overshoot e sem
+   pulso. Girar, pulsar e flutuar são proibidos pelo cânone, e não existem aqui. */
+.selo--fase {
+  opacity: var(--fase, 1);
+  transform: translateY(calc((1 - var(--fase, 1)) * 10px));
+}
+
+/* ---------- Avisos ----------
+   A fila de notificações como lista: título, quando, uma linha.
+   Linhas, não cards. */
+.avisos { display: flex; flex-direction: column; border-top: 1px solid var(--linha-1); }
+
+.aviso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linha-1);
+}
+
+.aviso__titulo { font-size: 14px; font-variation-settings: "wght" var(--voz-firme); }
+.aviso__quando { font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--tinta-4); white-space: nowrap; }
+.aviso__texto { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: var(--tinta-3); }
+
+/* ---------- Lembrete ----------
+   O lembrete do sistema sobre o gradiente, refeito com botão e ponto:
+   um post de história que já é interface. */
+.lembrete {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius-md, 8px);
+  background: color-mix(in srgb, var(--surface-page-inverse) 86%, transparent);
+  border: 1px solid var(--linha-1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.lembrete__titulo { font-size: 22px; line-height: 1.1; font-variation-settings: "wght" var(--voz-tese); }
+.lembrete__texto { font-size: 13px; line-height: 1.45; color: var(--tinta-3); }
+.lembrete__acoes { display: flex; gap: 8px; margin-top: 4px; }
+
+/* ---------- Metric ----------
+   Uma anatomia para todo número: rótulo, valor, contexto, variação,
+   estado. A densidade escolhe superfície e tamanho, nunca a anatomia.
+   Valor sempre Haffer proporcional, 850 a 900; moeda e unidade no
+   rótulo ou em sufixo menor. Variação em mono e semântica; estado é o
+   ponto com texto.
+
+   ESCALA DE VÍDEO. As medidas deste dispositivo são multiplicadas por
+   `var(--escala, 1)`, o mesmo tratamento que .etiqueta, .ficha e .balao já
+   tinham. FORA do .quadro a escala é 1 e nada muda — deck, report e site
+   renderizam exatamente como antes. DENTRO dele a escala é a da marca (a
+   ficha do canal declara 2.2), e sem isso o rótulo de um numeral saía a 11 px
+   num quadro de 1920×1080: abaixo de qualquer piso de leitura em vídeo
+   (issue #40 do jumper-channel). */
+.metric { display: flex; flex-direction: column; gap: calc(6px * var(--escala, 1)); min-width: 0; }
+
+.metric__rotulo {
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: var(--rotulo-tracking);
+  text-transform: uppercase;
+  font-variation-settings: "wght" var(--voz-firme);
+  color: var(--tinta-4);
+}
+
+.metric--marca .metric__rotulo { color: var(--apoio); }
+
+.metric__valor {
+  font-size: calc(var(--metric-tamanho, var(--metric-bloco)) * var(--escala, 1));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wght" 850;
+  font-variant-numeric: proportional-nums lining-nums;
+  white-space: nowrap;
+}
+
+.metric__valor small {
+  margin-left: 0.14em;
+  font-size: 0.34em;
+  letter-spacing: 0;
+  font-variation-settings: "wght" var(--voz-fala);
+  color: var(--tinta-3);
+}
+
+.metric__contexto { font-size: calc(13px * var(--escala, 1)); color: var(--tinta-3); }
+
+/* O formato de investimento da casa: o valor sai com asterisco e a ressalva
+   vem abaixo, em corpo menor. O total do contrato nunca aparece somado ao
+   lado do valor mensal. O asterisco é óptico: fração do valor, não tamanho
+   escrito à mão. Só faz sentido em --destaque e --hero. */
+.metric__asterisco {
+  font-size: 0.34em;
+  line-height: 1;
+  vertical-align: super;
+  margin-left: 0.04em;
+  font-variation-settings: "wght" var(--voz-fala);
+  color: var(--tinta-3);
+}
+
+.metric__nota {
+  margin-top: calc(10px * var(--escala, 1));
+  max-width: 34ch;
+  font-size: calc(13px * var(--escala, 1));
+  line-height: 1.45;
+  color: var(--tinta-3);
+}
+
+.metric__variacao { font-family: var(--font-mono); font-weight: 500; font-size: calc(12px * var(--escala, 1)); color: var(--tinta-4); }
+.metric__variacao[data-tone="positive"] { color: var(--success); }
+.metric__variacao[data-tone="negative"] { color: var(--error); }
+.metric__variacao[data-tone="warning"]  { color: var(--warning); }
+.metric__variacao[data-tone="brand"]    { color: var(--apoio); }
+
+.metric__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8px * var(--escala, 1));
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: calc(12px * var(--escala, 1));
+  color: var(--tinta-2);
+}
+
+.metric--faixa { --metric-tamanho: var(--metric-faixa); padding-top: calc(14px * var(--escala, 1)); border-top: 1px solid var(--linha-1); }
+
+.metric--bloco, .metric--painel {
+  --metric-tamanho: var(--metric-bloco);
+  padding: calc(20px * var(--escala, 1));
+  border: 1px solid var(--border-inverse);
+  border-radius: var(--radius-md, 8px);
+  background: var(--surface-card-inverse);
+}
+.metric--painel { --metric-tamanho: var(--metric-painel); }
+.metric--bloco .metric__valor, .metric--painel .metric__valor { margin-top: calc(8px * var(--escala, 1)); }
+
+.metric--destaque { --metric-tamanho: var(--metric-destaque); }
+.metric--destaque .metric__rotulo { color: var(--apoio); }
+.metric--destaque .metric__valor { margin-top: calc(6px * var(--escala, 1)); }
+
+.metric--hero { --metric-tamanho: var(--metric-hero); }
+.metric--hero .metric__valor { font-variation-settings: "wght" var(--voz-grito); letter-spacing: -0.04em; margin-top: calc(10px * var(--escala, 1)); }
+
+.metric-grupo {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 4), minmax(0, 1fr));
+  gap: var(--metric-grupo-gap, 24px);
+  align-items: start;
+}
+.metric-grupo--faixa { --metric-grupo-gap: 40px; }
+
+/* Vídeo: o numeral que CONTA.
+   A contagem é dirigida por --fase — 0 é o valor inicial, 1 é o final — e é
+   determinística: o mesmo --fase dá sempre o mesmo número, em qualquer
+   máquina. Nenhum script conta, nenhum setInterval existe. Quem ARREDONDA é o
+   motor de cálculo do CSS, porque --n está registrada como <integer>.
+
+   A casa decimal sai do MESMO --fase: como --n é inteira, uma casa não cabe
+   num contador só — --n conta o quociente truncado e --d conta o resto. Duas
+   leituras, um seek.
+
+   --conta-escala é 10^casas e NÃO se confunde com --escala, que é a escala do
+   quadro (1.333) e vem de fora. Um nome só para as duas coisas já derrubou a
+   escala do numeral uma vez, na IZI.
+
+   O rótulo não conta junto: ele já está lá, e não tem entrada própria. */
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --d { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+.metric--conta {
+  --de: 0;
+  --ate: 0;
+  --conta-escala: 1;
+  /* prefixo e sufixo entram como STRING de CSS (a folha os imprime em
+     `content`), então quem os passa passa com aspas: sem elas a declaração é
+     inválida e o sufixo some sem erro nenhum. */
+  --prefixo: "";
+  --sufixo: "";
+}
+
+.metric--conta .metric__valor {
+  --bruto: calc((var(--de) + (var(--ate) - var(--de)) * var(--fase, 1)) * var(--conta-escala));
+  --n: round(down, calc(var(--bruto) / var(--conta-escala)), 1);
+  --d: calc(var(--bruto) - var(--n) * var(--conta-escala));
+  counter-reset: n var(--n) d var(--d);
+}
+
+.metric--conta .metric__valor::before { content: var(--prefixo); }
+.metric--conta .metric__valor::after { content: counter(n) var(--sufixo); }
+/* a vírgula do português separa o inteiro do resto */
+.metric--conta.metric--casas .metric__valor::after { content: counter(n) "," counter(d) var(--sufixo); }
+
+/* Os outros dois MODOS que o cânone § numeral pede. `contagem` é o de cima
+   (.metric--conta); estes dois nasceram na 3.10.0, ao alinhar o ds-metric à
+   ficha do cânone.
+
+   PROGRESSO: o número é fração de um todo, e o todo aparece como ARCO. O arco
+   e o número chegam ao fim no mesmo ponto de --fase, e o arco NUNCA passa de
+   100% para caber no desenho — quando o valor passa do total, quem mostra isso
+   é o número, não o desenho. O arco é `conic-gradient` com máscara de anel:
+   nenhum canvas, nenhum SVG, nenhum script. */
+.metric--progresso {
+  --progresso-d: 148px;
+  --progresso-valor: 0;
+  --progresso-total: 100;
+  --progresso-anel: 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(22px * var(--escala, 1));
+}
+
+.metric--progresso .metric__rotulo,
+.metric--progresso .metric__valor,
+.metric--progresso .metric__total,
+.metric--progresso .metric__nota { grid-column: 2; }
+
+.metric--progresso .metric__arco {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: center;
+  width: calc(var(--progresso-d) * var(--escala, 1));
+  height: calc(var(--progresso-d) * var(--escala, 1));
+  border-radius: var(--radius-pill);
+  background: conic-gradient(
+    var(--apoio) 0turn calc(min(1, var(--progresso-valor, 0) / max(0.0001, var(--progresso-total, 100))) * var(--fase, 1) * 1turn),
+    var(--linha-1) 0turn 1turn);
+  -webkit-mask-image: radial-gradient(circle, transparent calc(50% - var(--progresso-anel) * var(--escala, 1)), #000 calc(50% - var(--progresso-anel) * var(--escala, 1) + 1px));
+  mask-image: radial-gradient(circle, transparent calc(50% - var(--progresso-anel) * var(--escala, 1)), #000 calc(50% - var(--progresso-anel) * var(--escala, 1) + 1px));
+}
+
+.metric--progresso .metric__total {
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--escala, 1));
+  letter-spacing: 0.06em;
+  color: var(--tinta-4);
+}
+
+/* TROCA: o valor antigo sai e o novo entra NO LUGAR, por corte. As duas faces
+   ocupam a mesma célula da grade — a caixa mede pela maior e não salta —, e a
+   substituição é um DEGRAU em `--virada`: não existe estado intermediário
+   legível, que é o que o cânone proíbe. */
+.metric--troca .metric__valor {
+  --virada: 0.5;
+  --troca-passou: round(down, clamp(0, (var(--fase, 1) - var(--virada)) * 1000 + 1, 1), 1);
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: start;
+}
+
+.metric--troca .metric__face { grid-area: 1 / 1; white-space: nowrap; }
+.metric--troca .metric__face--antes { opacity: calc(1 - var(--troca-passou)); color: var(--tinta-4); }
+.metric--troca .metric__face--depois { opacity: var(--troca-passou); }
+
+/* ---------- Gradiente vivo ----------
+   O gradiente animado como camada: o corte fotográfico embaixo (vale
+   sem JS e no Claude Design), o canvas do shader por cima quando
+   gradient.js está na página, um scrim opcional e o conteúdo na frente.
+   No vídeo, o canvas obedece hf-seek (ver gradient.js). */
+.gradiente-vivo {
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+}
+
+.gradiente-vivo__corte,
+.gradiente-vivo__canvas,
+.gradiente-vivo__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gradiente-vivo__corte { object-fit: cover; }
+.gradiente-vivo--parado .gradiente-vivo__canvas { display: none; }
+
+.gradiente-vivo__scrim { background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.72) 100%); }
+.gradiente-vivo__scrim--esquerda { background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%); }
+.gradiente-vivo__scrim--nenhum { display: none; }
+
+.gradiente-vivo__conteudo { position: relative; z-index: 1; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ponto--respira, .trama--corre, .cascata > *, .balao__digita i { animation: none !important; }
+}
+
+
+/* ==========================================================
+   OS PAPÉIS DO CÂNONE — a leva 2 (3.10.0)
+   ==========================================================
+   Vinte dispositivos que nasceram de `video/CANON.md` (o cânone de 33
+   papéis, portado do template-design-system). Cada um é a RESPOSTA DESTA
+   MARCA a um papel: o cânone diz o que o papel faz, o que tem de ser
+   verdade em movimento e o que é proibido; a aparência é daqui.
+
+   A voz é a que o episódio `fabrica-videos` já falava à mão, e por isso
+   estas regras não inventam vocabulário: filete de 1 px em --linha-1,
+   painel em --video-panel, foco por TINTA (nunca por escala nem desfoque),
+   playhead e sublinhado em --traco (o roxo é testemunha de sincronia, e
+   reprova como texto), laranja --apoio raro e nunca em campo, mono para
+   metadado, Haffer para voz. Nada gira, nada pulsa, nada pisca.
+
+   Todas medem por `calc(Npx * var(--escala, 1))`, com N em escala de SITE:
+   fora do .quadro a escala é 1 e nada muda; dentro dele a marca declara 2.2
+   na ficha do canal, e é o que faz o texto passar do piso de leitura.
+
+   Todo movimento é `--fase` (0→1), dirigida de fora. Nenhuma regra aqui usa
+   relógio, keyframe infinito ou aleatório. ========================== */
+
+
+/* ---------- Abertura ----------
+   O primeiro quadro: a etiqueta que situa, o título que promete, o
+   subtítulo que qualifica e o filete que assina. A marca NÃO tem cartão de
+   título com placa e logotipo animado — o episódio abre por gancho
+   tipográfico —, então a abertura desta casa é a hierarquia em três níveis
+   e uma entrada só, que é o que o cânone pede. */
+.abertura {
+  --abertura-titulo: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(14px * var(--escala, 1));
+  min-width: 0;
+}
+
+.abertura__etiqueta { display: flex; align-items: center; gap: calc(8px * var(--escala, 1)); }
+
+.abertura__chip {
+  width: calc(5px * var(--escala, 1));
+  height: calc(5px * var(--escala, 1));
+  flex: 0 0 auto;
+  background: var(--apoio);
+}
+
+.abertura__kicker {
+  font-family: var(--font-mono);
+  font-size: calc(13px * var(--escala, 1));
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.abertura__titulo {
+  margin: 0;
+  max-width: 18ch;
+  font-size: calc(var(--abertura-titulo) * var(--escala, 1));
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  /* o tracking fechado do grito junta as PALAVRAS junto com as letras: em
+     "A FÁBRICA DE VÍDEOS" o espaço sumia e as três viravam uma (visto no PNG).
+     O espaço de palavra é devolvido aqui, e só ele. */
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" var(--voz-grito);
+  text-wrap: balance;
+}
+
+.abertura__subtitulo {
+  margin: 0;
+  max-width: 34ch;
+  font-size: calc(18px * var(--escala, 1));
+  line-height: 1.35;
+  color: var(--tinta-3);
+  font-variation-settings: "wght" var(--voz-sussurro);
+}
+
+/* A assinatura: o filete e o símbolo. Não é logotipo animado — é o mesmo
+   gesto de filete que fecha o lower third. */
+.abertura__assinatura { display: flex; align-items: center; gap: calc(12px * var(--escala, 1)); margin-top: calc(6px * var(--escala, 1)); }
+
+.abertura__filete { width: calc(120px * var(--escala, 1)); height: 2px; background: var(--tinta-4); }
+
+.abertura__simbolo {
+  width: calc(16px * var(--escala, 1));
+  height: calc(16px * var(--escala, 1) * var(--simbolo-proporcao, 1.494));
+  flex: 0 0 auto;
+  background: currentColor;
+  opacity: 0.8;
+  -webkit-mask-image: url("../assets/logos/symbol-j.svg");
+  mask-image: url("../assets/logos/symbol-j.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+
+/* ---------- Encerramento ----------
+   O último quadro: a chamada em imperativo curto, o destino e a assinatura.
+   O cânone manda que o último terço pare — quem decide não lê o que ainda
+   se mexe, e não digita um endereço que desliza. Aqui não há contagem
+   regressiva e não há segunda chamada. */
+.encerramento {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(16px * var(--escala, 1));
+  min-width: 0;
+}
+
+.encerramento__verbo {
+  font-family: var(--font-mono);
+  font-size: calc(14px * var(--escala, 1));
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--apoio);
+}
+
+.encerramento__chamada {
+  margin: 0;
+  max-width: 20ch;
+  font-size: calc(40px * var(--escala, 1));
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wght" var(--voz-tese);
+  text-wrap: balance;
+}
+
+.encerramento__destino {
+  font-family: var(--font-mono);
+  font-size: calc(15px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  color: var(--tinta-3);
+}
+
+.encerramento__lockup { display: flex; align-items: center; gap: calc(10px * var(--escala, 1)); margin-top: calc(10px * var(--escala, 1)); }
+
+.encerramento__simbolo {
+  width: calc(20px * var(--escala, 1));
+  height: calc(20px * var(--escala, 1) * var(--simbolo-proporcao, 1.494));
+  flex: 0 0 auto;
+  background: currentColor;
+  -webkit-mask-image: url("../assets/logos/symbol-j.svg");
+  mask-image: url("../assets/logos/symbol-j.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+
+/* ---------- Identificação (lower third) ----------
+   Nome e papel de quem aparece, no tempo em que aparece. É a legenda de uma
+   PESSOA, e sai: um lower third que fica vira marca-d'água. A forma é a do
+   B04 do fabrica-videos — chip, kicker, nome em caixa alta e filete —, e o
+   acento da marca nunca entra no nome de um terceiro. */
+.identificacao {
+  --permanencia: 0.6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(6px * var(--escala, 1));
+  min-width: 0;
+}
+
+.identificacao--direita { align-items: flex-end; text-align: right; }
+
+.identificacao__papel { display: flex; align-items: center; gap: calc(8px * var(--escala, 1)); }
+.identificacao--direita .identificacao__papel { flex-direction: row-reverse; }
+
+.identificacao__chip {
+  width: calc(5px * var(--escala, 1));
+  height: calc(5px * var(--escala, 1));
+  flex: 0 0 auto;
+  background: var(--apoio);
+}
+
+.identificacao__funcao {
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--escala, 1));
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.identificacao__nome {
+  font-size: calc(44px * var(--escala, 1));
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" var(--voz-tese);
+  white-space: nowrap;
+}
+
+.identificacao__filete { width: calc(236px * var(--escala, 1)); height: 2px; margin-top: calc(4px * var(--escala, 1)); background: var(--tinta-4); }
+
+/* Vídeo: entrada, permanência e saída numa fase só, simétricas. A janela em
+   que a identificação fica parada é `--permanencia` (a fração de --fase), e
+   o gesto é de tinta e de deslocamento curto — nunca de escala, que faria a
+   cabeça de quem fala saltar. `clamp` no lugar de `if`: sem ramo, sem salto. */
+.identificacao--fase {
+  --identificacao-entrada: clamp(0, var(--fase, 1) / max(0.0001, (1 - var(--permanencia, 0.6)) / 2), 1);
+  --identificacao-saida: clamp(0, (1 - var(--fase, 1)) / max(0.0001, (1 - var(--permanencia, 0.6)) / 2), 1);
+  --identificacao-p: min(var(--identificacao-entrada), var(--identificacao-saida));
+  opacity: var(--identificacao-p);
+  transform: translateX(calc((1 - var(--identificacao-p)) * -24px));
+}
+.identificacao--direita.identificacao--fase { transform: translateX(calc((1 - var(--identificacao-p)) * 24px)); }
+
+
+/* ---------- Legenda ----------
+   As palavras da fala, no slot que o palco reserva. A FORMA é do Design
+   System; o SINCRONISMO é do canal — quem diz qual palavra em que instante
+   é o timing do episódio.
+
+   Esta é a forma que nasceu no `caption-skin` do jumper-channel e que sobe
+   para cá na 3.10.0: karaokê de duas camadas e TRÊS níveis de leitura — a
+   que ainda não foi dita a 50%, a corrente em tinta cheia com o traço roxo
+   embaixo, a já dita a 84%. Sem card, sem pílula, sem caixa que respire: a
+   métrica da linha não muda quando a palavra ativa muda, senão o olho
+   persegue a caixa em vez de ler. O roxo é o traço e nunca a letra (a lei
+   dos dois acentos: 3,11:1 reprova como texto e vale como filete). */
+.legenda {
+  --legenda-linhas: 2;
+  --legenda-corpo: 22px;
+  display: block;
+  max-width: 72%;
+  min-height: calc(var(--legenda-corpo) * var(--escala, 1) * 1.35 * var(--legenda-linhas));
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--font-sans);
+  font-size: calc(var(--legenda-corpo) * var(--escala, 1));
+  line-height: 1.35;
+  font-variation-settings: "wght" var(--voz-fala);
+}
+
+.legenda--esquerda { text-align: left; }
+
+.legenda__palavra {
+  color: var(--tinta-4);
+  border-bottom: calc(2px * var(--escala, 1)) solid transparent;
+  padding-bottom: calc(1.5px * var(--escala, 1));
+  transition: none;
+}
+
+.legenda__palavra[data-estado="dita"] { color: var(--tinta-2); }
+
+.legenda__palavra[data-estado="ativa"] { color: var(--tinta-1); }
+
+/* A ênfase da palavra ativa. `peso` é o padrão da casa fora do skin do
+   canal; `fundo` e `sublinhado` existem porque o cânone os pede, e nenhum
+   deles muda a MÉTRICA da linha: o sublinhado é borda já reservada e o
+   fundo é box-decoration sobre o mesmo corpo. */
+.legenda--sublinhado .legenda__palavra[data-estado="ativa"] { border-bottom-color: var(--traco); }
+.legenda--peso .legenda__palavra[data-estado="ativa"] { font-variation-settings: "wght" var(--voz-tese); }
+.legenda--fundo .legenda__palavra[data-estado="ativa"] {
+  background: color-mix(in srgb, var(--traco) 34%, transparent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+
+/* ---------- Transição ----------
+   A transição da marca: UMA forma, uma duração. É o wipe do fabrica-videos
+   — push-slide com o painel, o filete e o símbolo J mascarado —, e não um
+   catálogo de efeitos. Em nenhum ponto de --fase os dois blocos são
+   legíveis ao mesmo tempo: a cortina cobre 100% no meio da passagem.
+
+   `--fase` 0→1 cobre a transição inteira; `--transicao-cobre` é a rampa de
+   ida e volta (0 → 1 → 0 com o pico em --fase 0.5) que toda forma usa. */
+.transicao {
+  --transicao-cobre: calc(1 - abs(2 * var(--fase, 0) - 1));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.transicao__cortina {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--video-panel);
+}
+
+.transicao__borda { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--linha-1); }
+
+.transicao__simbolo {
+  width: calc(34px * var(--escala, 1));
+  height: calc(34px * var(--escala, 1) * var(--simbolo-proporcao, 1.494));
+  background: currentColor;
+  opacity: 0.5;
+  -webkit-mask-image: url("../assets/logos/symbol-j.svg");
+  mask-image: url("../assets/logos/symbol-j.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* empurra: a cortina entra por um lado e sai pelo outro, sem parar no meio */
+.transicao--empurra .transicao__cortina { transform: translateX(calc((var(--fase, 0) - 0.5) * 200%)); }
+.transicao--empurra .transicao__borda { left: 0; }
+.transicao--empurra[data-direcao="direita"] .transicao__cortina { transform: translateX(calc((0.5 - var(--fase, 0)) * 200%)); }
+.transicao--empurra[data-direcao="direita"] .transicao__borda { left: auto; right: 0; }
+.transicao--empurra[data-direcao="cima"] .transicao__cortina { transform: translateY(calc((var(--fase, 0) - 0.5) * 200%)); }
+.transicao--empurra[data-direcao="baixo"] .transicao__cortina { transform: translateY(calc((0.5 - var(--fase, 0)) * 200%)); }
+
+/* dissolve: a cortina sobe e desce em opacidade, com o pico opaco em 0.5 */
+.transicao--dissolve .transicao__cortina { opacity: var(--transicao-cobre); }
+
+/* iris: o recorte abre do centro; no pico ele cobre o quadro inteiro */
+.transicao--iris .transicao__cortina { clip-path: circle(calc(var(--transicao-cobre) * 75%) at 50% 50%); }
+
+/* chicote: o mesmo empurrão, com o rastro do painel esticado */
+.transicao--chicote .transicao__cortina {
+  transform: translateX(calc((var(--fase, 0) - 0.5) * 200%)) scaleX(calc(1 + var(--transicao-cobre) * 0.6));
+}
+
+/* corte-seco: sem meio-termo. A cortina existe por um instante só, e o
+   degrau é o próprio corte — nada de rampa. */
+.transicao--corte-seco .transicao__cortina { opacity: round(up, var(--transicao-cobre), 1); }
+
+
+/* ---------- Foco ----------
+   Troca o foco entre coisas que JÁ estão no quadro: uma acende, as outras
+   recuam. Nesta marca o foco anda por TINTA — é a lei que o fabrica-videos
+   escreveu no B17 ("nada desfoca, nada escala") —, e os outros dois meios
+   existem porque o cânone os prevê, não porque a casa os use.
+
+   O item fora de foco continua lá, recuado: `--recuo` 1 o apagaria, e isso
+   é proibido. */
+.foco {
+  --recuo: 0.4;
+  display: contents;
+}
+
+.foco__item {
+  --foco-aceso: 0;
+  color: color-mix(in srgb, currentColor calc(100% - var(--recuo) * 100% * (1 - var(--foco-aceso))), transparent);
+}
+
+.foco--nitidez .foco__item { filter: blur(calc(var(--recuo) * 8px * (1 - var(--foco-aceso)))); }
+.foco--escala .foco__item { transform: scale(calc(1 - var(--recuo) * 0.12 * (1 - var(--foco-aceso)))); }
+
+
+/* ---------- Marcação ----------
+   O traço que COMENTA: sublinha, circula, risca, aponta, encolchete,
+   realça. É a mão da marca sobre o conteúdo — e a mão desta marca é
+   geométrica: filete reto, canto vivo, sem tremor.
+
+   O traço se desenha por --fase, uma vez, e fica desenhado. Quem desenha é
+   `--marcacao-d` (0→1), um comprimento, nunca uma opacidade em degraus. */
+.marcacao {
+  --marcacao-d: var(--fase, 1);
+  --marcacao-espessura: 1;
+  --marcacao-cor: var(--traco);
+  position: absolute;
+  pointer-events: none;
+  color: var(--marcacao-cor);
+}
+
+.marcacao[data-papel="accent"] { --marcacao-cor: var(--apoio); }
+.marcacao[data-papel="witness"] { --marcacao-cor: var(--traco); }
+.marcacao[data-papel="success"] { --marcacao-cor: var(--success); }
+.marcacao[data-papel="warning"] { --marcacao-cor: var(--warning); }
+.marcacao[data-papel="error"] { --marcacao-cor: var(--error); }
+
+.marcacao--sublinha {
+  height: calc(3px * var(--marcacao-espessura) * var(--escala, 1));
+  background: currentColor;
+  transform: scaleX(var(--marcacao-d));
+  transform-origin: 0 50%;
+}
+
+.marcacao--risco {
+  height: calc(2px * var(--marcacao-espessura) * var(--escala, 1));
+  background: currentColor;
+  transform: scaleX(var(--marcacao-d));
+  transform-origin: 0 50%;
+}
+
+.marcacao--realce {
+  background: color-mix(in srgb, currentColor 26%, transparent);
+  transform: scaleX(var(--marcacao-d));
+  transform-origin: 0 50%;
+}
+
+/* o círculo e o colchete se desenham por comprimento de traço: é o
+   stroke-dashoffset do SVG, o mesmo idioma do cânone. */
+.marcacao__caminho {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(3px * var(--marcacao-espessura));
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--marcacao-perimetro, 1000);
+  stroke-dashoffset: calc(var(--marcacao-perimetro, 1000) * (1 - var(--marcacao-d)));
+}
+
+/* o círculo e o colchete são INVÓLUCROS do SVG: a caixa mede pelo que a marcação comenta,
+   e o caminho dentro dela se desenha por comprimento de traço. */
+.marcacao--circulo,
+.marcacao--colchete { display: block; }
+
+/* a seta é filete mais ponta em duas hastes — geometria, nunca clipart */
+.marcacao--seta { height: calc(2px * var(--marcacao-espessura) * var(--escala, 1)); background: currentColor; transform: scaleX(var(--marcacao-d)); transform-origin: 0 50%; }
+.marcacao__ponta {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: calc(14px * var(--escala, 1));
+  height: calc(14px * var(--escala, 1));
+  border-top: calc(2px * var(--marcacao-espessura)) solid currentColor;
+  border-right: calc(2px * var(--marcacao-espessura)) solid currentColor;
+  transform: translate(0, -50%) rotate(45deg);
+  opacity: round(down, var(--marcacao-d), 1);
+}
+
+
+/* ---------- Fluxo ----------
+   Etapas ligadas: trilho, estações, pipeline. A linha se desenha e a etapa
+   acende QUANDO a linha chega nela — nunca antes, senão a causalidade que o
+   fluxo existe para mostrar se perde.
+
+   O acender é de TINTA e de filete: nada escala, nada pisca, e não há seta
+   (a direção é o próprio trilho). O trilho é hairline de 1 px como todo
+   trilho desta casa. */
+.fluxo {
+  --fluxo-etapas: 3;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(24px * var(--escala, 1));
+  min-width: 0;
+}
+
+.fluxo--vertical { flex-direction: column; align-items: stretch; }
+
+.fluxo__trilho {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(6px * var(--escala, 1));
+  height: 1px;
+  background: var(--linha-1);
+}
+.fluxo--vertical .fluxo__trilho { left: calc(6px * var(--escala, 1)); right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+
+/* a linha que se desenha por --fase, por cima do trilho apagado */
+.fluxo__linha {
+  position: absolute;
+  left: 0;
+  top: calc(6px * var(--escala, 1));
+  height: 1px;
+  width: 100%;
+  background: var(--tinta-4);
+  transform: scaleX(var(--fase, 1));
+  transform-origin: 0 50%;
+}
+.fluxo--vertical .fluxo__linha {
+  left: calc(6px * var(--escala, 1));
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: scaleY(var(--fase, 1));
+  transform-origin: 50% 0;
+}
+
+.fluxo__etapa {
+  --fluxo-aceso: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--escala, 1));
+  flex: 1 1 0;
+  min-width: 0;
+  color: color-mix(in srgb, currentColor calc(46% + 54% * var(--fluxo-aceso)), transparent);
+}
+.fluxo--vertical .fluxo__etapa { flex-direction: row; align-items: flex-start; gap: calc(16px * var(--escala, 1)); }
+
+.fluxo__no {
+  width: calc(11px * var(--escala, 1));
+  height: calc(11px * var(--escala, 1));
+  flex: 0 0 auto;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: var(--video-canvas);
+  transform: translateY(calc(0.5px * var(--escala, 1)));
+}
+
+/* o nó da etapa ativa enche NA PASSAGEM da linha, não antes: `--fluxo-aceso` é o mesmo
+   degrau que acende a etapa, e sem ele o laranja aparecia com a linha ainda a meio caminho —
+   exatamente a causalidade que o fluxo existe para mostrar (visto no PNG). */
+.fluxo__etapa[data-ativa="sim"] .fluxo__no {
+  background: color-mix(in srgb, var(--apoio) calc(var(--fluxo-aceso) * 100%), var(--video-canvas));
+  border-color: color-mix(in srgb, var(--apoio) calc(var(--fluxo-aceso) * 100%), currentColor);
+}
+
+.fluxo__rotulo {
+  font-size: calc(15px * var(--escala, 1));
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wght" var(--voz-firme);
+}
+
+.fluxo__nota { font-family: var(--font-mono); font-size: calc(11px * var(--escala, 1)); line-height: 1.4; color: var(--tinta-4); }
+
+.fluxo__ramo { border-left: 1px dashed var(--linha-1); padding-left: calc(14px * var(--escala, 1)); }
+
+
+/* ---------- Pilha ----------
+   Camadas que docam, se abrem e se fecham: o que está sobre o quê. Em
+   --fase 0 estão docadas; em 1, separadas o bastante para cada uma se ler.
+   A ordem de empilhamento nunca muda no meio — a pilha ABRE, não gira. */
+.pilha {
+  --pilha-camadas: 4;
+  --pilha-altura: 76px;
+  --pilha-abertura: 1;
+  --pilha-inclinacao: 0.3;
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: calc(var(--pilha-altura) * var(--escala, 1) * var(--pilha-camadas) + 12px * var(--escala, 1) * (var(--pilha-camadas) - 1));
+}
+
+.pilha__camada {
+  --pilha-i: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(14px * var(--escala, 1));
+  height: calc(var(--pilha-altura) * var(--escala, 1));
+  padding: 0 calc(18px * var(--escala, 1));
+  box-sizing: border-box;
+  border: 1px solid var(--linha-1);
+  border-radius: var(--radius-md);
+  /* OPACA, e não a 88%: docada, a camada de cima cobre a de baixo, e é isso que faz uma
+     pilha se ler como pilha. A 88% o rótulo de baixo vazava pelo de cima e o quadro docado
+     virava duas linhas de texto sobrepostas (medido pelo `check --layout` do motor). */
+  background: var(--video-panel);
+  /* docada: as camadas encostam com um degrau de 8 px e um recuo lateral
+     que dá a leitura de profundidade sem perspectiva nenhuma. Aberta: cada
+     uma no seu lugar. Uma interpolação só, dirigida por --fase. */
+  transform:
+    translateY(calc(var(--pilha-i) * (8px + (var(--pilha-altura) + 12px) * var(--escala, 1) * var(--pilha-abertura) * var(--fase, 1) - 8px * var(--fase, 1))))
+    translateX(calc(var(--pilha-i) * var(--pilha-inclinacao) * 18px * (1 - var(--fase, 1))));
+}
+
+.pilha__rotulo {
+  font-size: calc(15px * var(--escala, 1));
+  letter-spacing: -0.01em;
+  font-variation-settings: "wght" var(--voz-firme);
+  white-space: nowrap;
+}
+
+.pilha__nota { font-family: var(--font-mono); font-size: calc(11px * var(--escala, 1)); color: var(--tinta-4); margin-left: auto; }
+
+.pilha__camada[data-ativa="sim"] { border-color: var(--tinta-4); }
+.pilha__camada[data-ativa="sim"] .pilha__rotulo { color: var(--tinta-1); }
+.pilha__camada[data-ativa="nao"] { color: var(--tinta-3); }
+
+/* o vão: o retângulo que espera a camada, tracejado e sem campo */
+.pilha__vao { border-style: dashed; background: none; }
+
+
+/* ---------- Linha do tempo ----------
+   O trilho com PLAYHEAD: a sincronia como testemunha. O trilho inteiro está
+   visível desde o começo e é o playhead que anda — nunca o contrário.
+   O playhead é roxo (--traco), como todo playhead desta casa, e é traço,
+   nunca campo e nunca letra. */
+.linha-do-tempo {
+  --lt-altura: 100px;
+  position: relative;
+  display: block;
+  height: calc(var(--lt-altura) * var(--escala, 1));
+  min-width: 0;
+}
+
+.linha-do-tempo__trilho {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--linha-1);
+}
+
+/* a ONDA é MATÉRIA, não argumento: ela mora sob o trilho, em tinta baixa. A 84%
+   (--tinta-2) ela tomava metade do quadro e virava o assunto (visto no PNG). */
+.linha-do-tempo__envelope { position: absolute; left: 0; right: 0; top: 58%; bottom: 14%; }
+.linha-do-tempo__envelope path,
+.linha-do-tempo__envelope polygon { fill: color-mix(in srgb, currentColor 22%, transparent); stroke: none; }
+
+.linha-do-tempo__playhead {
+  position: absolute;
+  top: calc(10px * var(--escala, 1));
+  bottom: calc(10px * var(--escala, 1));
+  width: calc(2px * var(--escala, 1));
+  margin-left: calc(-1px * var(--escala, 1));
+  background: var(--traco);
+  left: calc(var(--fase, 1) * 100%);
+}
+
+.linha-do-tempo__marca {
+  --lt-em: 0;
+  position: absolute;
+  /* a marca ATRAVESSA o trilho: fora dele ela flutua e deixa de dizer "aconteceu AQUI". */
+  top: calc(50% - 11px * var(--escala, 1));
+  left: calc(var(--lt-em) * 100%);
+  width: calc(1px * var(--escala, 1));
+  height: calc(22px * var(--escala, 1));
+  background: currentColor;
+  /* acende QUANDO o playhead passa por ela, e fica acesa: um degrau, não
+     uma rampa — a marca não sabe "meio acesa". */
+  opacity: calc(0.28 + 0.72 * round(down, clamp(0, (var(--fase, 1) - var(--lt-em)) * 1000 + 1, 1), 1));
+}
+
+.linha-do-tempo__rotulo {
+  --lt-em: 0;
+  position: absolute;
+  top: calc(50% - 40px * var(--escala, 1));
+  left: calc(var(--lt-em) * 100%);
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  /* o rótulo acende com a marca dele, pelo MESMO degrau: sem isso as cinco legendas
+     apareciam acesas por igual e o playhead não testemunhava nada (visto no PNG). */
+  color: var(--tinta-3);
+  opacity: calc(0.3 + 0.7 * round(down, clamp(0, (var(--fase, 1) - var(--lt-em)) * 1000 + 1, 1), 1));
+}
+
+.linha-do-tempo__eixo {
+  position: absolute;
+  right: 0;
+  /* no topo, e não embaixo: embaixo ele caía em cima da onda e sumia (visto no PNG). */
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  color: var(--tinta-4);
+}
+
+
+/* ---------- Texto cinético ----------
+   A palavra grande: entra, pesa e sai. É a voz de grito em tipografia, e
+   acontece UMA vez por peça. As unidades entram em cascata, cada uma lendo
+   o próprio --fase (o GSAP faz o stagger) — nunca keyframe por filho, que
+   quebra o seek. */
+.texto-cinetico {
+  --tc-tamanho: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(16px * var(--escala, 1));
+  margin: 0;
+  font-size: calc(var(--tc-tamanho) * var(--escala, 1));
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" var(--voz-grito);
+}
+
+.texto-cinetico--linha { flex-direction: column; align-items: flex-start; gap: calc(6px * var(--escala, 1)) 0; }
+
+.texto-cinetico__unidade {
+  display: inline-block;
+  opacity: var(--fase, 1);
+}
+
+/* sobe: o gesto padrão da casa — o mesmo deslocamento curto da cascata */
+.texto-cinetico--sobe .texto-cinetico__unidade { transform: translateY(calc((1 - var(--fase, 1)) * 18px)); }
+
+/* pesa: o peso da face cresce de sussurro a grito. É variação de eixo
+   declarada da Haffer, não um bold falso. */
+.texto-cinetico--pesa .texto-cinetico__unidade {
+  font-variation-settings: "wght" calc(var(--voz-sussurro) + (var(--voz-grito) - var(--voz-sussurro)) * var(--fase, 1));
+}
+
+/* aperta: o tracking fecha até a medida final */
+.texto-cinetico--aperta .texto-cinetico__unidade { letter-spacing: calc((1 - var(--fase, 1)) * 0.12em - 0.035em); }
+
+
+/* ---------- Estado ----------
+   O chip que muda de estado NO LUGAR: reprova → passa, off → on, pendente →
+   feito. A troca é o argumento; a permanência no lugar é o que a torna
+   legível. A caixa tem a medida do estado mais largo desde o começo, e por
+   isso nada salta quando a troca acontece.
+
+   `--virada` é o ponto de --fase em que ela acontece — um degrau, nunca uma
+   rampa: não existe estado intermediário legível. */
+.estado {
+  --virada: 0.5;
+  --estado-cor-antes: var(--tinta-4);
+  --estado-cor-depois: var(--success);
+  --estado-passou: round(down, clamp(0, (var(--fase, 1) - var(--virada)) * 1000 + 1, 1), 1);
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  padding: calc(6px * var(--escala, 1)) calc(16px * var(--escala, 1));
+  border: calc(2px * var(--escala, 1)) solid currentColor;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: calc(15px * var(--escala, 1));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--estado-cor-depois) calc(var(--estado-passou) * 100%), var(--estado-cor-antes));
+}
+
+/* as duas faces ocupam a MESMA célula da grade: a caixa mede pela maior e
+   não muda quando a troca acontece. */
+.estado__face { grid-area: 1 / 1; white-space: nowrap; }
+.estado__face--antes { opacity: calc(1 - var(--estado-passou)); }
+.estado__face--depois { opacity: var(--estado-passou); }
+
+.estado[data-antes="muted"]   { --estado-cor-antes: var(--tinta-4); }
+.estado[data-antes="warning"] { --estado-cor-antes: var(--warning); }
+.estado[data-antes="error"]   { --estado-cor-antes: var(--error); }
+.estado[data-antes="info"]    { --estado-cor-antes: var(--info); }
+.estado[data-antes="accent"]  { --estado-cor-antes: var(--apoio); }
+.estado[data-depois="success"] { --estado-cor-depois: var(--success); }
+.estado[data-depois="accent"]  { --estado-cor-depois: var(--apoio); }
+.estado[data-depois="info"]    { --estado-cor-depois: var(--info); }
+.estado[data-depois="muted"]   { --estado-cor-depois: var(--tinta-4); }
+
+
+/* ---------- Prova social ----------
+   Quem já confia: parede de logos, depoimento assinado, nota, pessoas. É
+   TESTEMUNHO — usa o papel de testemunha (--traco como filete, tinta
+   recuada), nunca o acento da marca, e a casa nunca aparece na própria
+   parede de logos. */
+.prova-social {
+  --prova-fase: 1;
+  --prova-nota: 0;
+  --prova-total: 5;
+  display: flex;
+  flex-direction: column;
+  gap: calc(18px * var(--escala, 1));
+  min-width: 0;
+}
+
+.prova-social__grade {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 4), minmax(0, 1fr));
+  gap: calc(14px * var(--escala, 1));
+}
+
+.prova-social__celula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(64px * var(--escala, 1));
+  padding: 0 calc(12px * var(--escala, 1));
+  border: 1px solid var(--linha-1);
+  border-radius: var(--radius-md);
+  font-size: calc(14px * var(--escala, 1));
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--tinta-3);
+  opacity: var(--fase, 1);
+}
+
+.prova-social__celula img { max-width: 100%; max-height: 60%; object-fit: contain; display: block; }
+
+.prova-social__fala {
+  margin: 0;
+  max-width: 26ch;
+  font-size: calc(26px * var(--escala, 1));
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-variation-settings: "wght" var(--voz-fala);
+  color: var(--tinta-2);
+  text-wrap: balance;
+}
+
+.prova-social__autor {
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--escala, 1));
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--tinta-4);
+}
+
+/* a nota preenche por --fase até o valor REAL, e não passa dele */
+.prova-social__nota { display: flex; align-items: center; gap: calc(10px * var(--escala, 1)); }
+
+.prova-social__barra {
+  position: relative;
+  width: calc(220px * var(--escala, 1));
+  height: calc(4px * var(--escala, 1));
+  background: var(--linha-1);
+  overflow: hidden;
+}
+
+.prova-social__barra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--traco);
+  /* `--prova-fase` e não `--fase`: a barra vive dentro de um `.revela`, que declara o
+     PRÓPRIO --fase para a entrada. Duas coisas na mesma propriedade é uma delas perdida. */
+  transform: scaleX(calc(var(--prova-fase, 1) * var(--prova-nota, 0) / max(0.0001, var(--prova-total, 5))));
+  transform-origin: 0 50%;
+}
+
+.prova-social__valor {
+  font-family: var(--font-mono);
+  font-size: calc(16px * var(--escala, 1));
+  font-variation-settings: "wght" var(--voz-firme);
+  color: var(--tinta-2);
+}
+
+.prova-social__pessoas { display: flex; }
+.prova-social__pessoas .balao__avatar { margin-right: calc(-10px * var(--escala, 1)); border: 2px solid var(--video-canvas); }
+
+
+/* ---------- Notificação ----------
+   A notificação como EVENTO DE CENA: algo acabou de acontecer e a peça quer
+   que isso interrompa. Genérica de propósito — nenhuma moldura de sistema
+   identificável, nenhum logotipo de serviço, nenhum dado de pessoa real.
+
+   Quando são várias, elas empilham na ordem por índice: a mais nova na
+   frente, as de trás recuadas em tinta e em deslocamento. Nada rola por
+   relógio. */
+.notificacao {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(4px * var(--escala, 1)) calc(12px * var(--escala, 1));
+  width: calc(380px * var(--escala, 1));
+  padding: calc(14px * var(--escala, 1)) calc(16px * var(--escala, 1));
+  box-sizing: border-box;
+  border: 1px solid var(--linha-1);
+  border-radius: var(--radius-lg);
+  background: var(--video-panel);
+  /* a chegada: um gesto curto, e fica. Deslocamento, nunca escala. */
+  opacity: var(--fase, 1);
+  transform: translateY(calc((1 - var(--fase, 1)) * -14px));
+}
+
+.notificacao__marca {
+  grid-row: 1 / span 2;
+  width: calc(14px * var(--escala, 1));
+  height: calc(14px * var(--escala, 1) * var(--simbolo-proporcao, 1.494));
+  align-self: start;
+  margin-top: calc(2px * var(--escala, 1));
+  background: var(--tinta-4);
+  -webkit-mask-image: url("../assets/logos/symbol-j.svg");
+  mask-image: url("../assets/logos/symbol-j.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.notificacao__titulo {
+  font-size: calc(15px * var(--escala, 1));
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wght" var(--voz-firme);
+}
+
+.notificacao__corpo { font-size: calc(13px * var(--escala, 1)); line-height: 1.4; color: var(--tinta-3); }
+
+.notificacao__origem {
+  position: absolute;
+  top: calc(14px * var(--escala, 1));
+  right: calc(16px * var(--escala, 1));
+  font-family: var(--font-mono);
+  font-size: calc(10px * var(--escala, 1));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-4);
+}
+
+/* as de trás: recuadas por índice, sem salto e sem sombra */
+.notificacao--atras {
+  --notificacao-i: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  transform: translateY(calc(var(--notificacao-i) * -10px * var(--escala, 1))) scaleX(calc(1 - var(--notificacao-i) * 0.04));
+  opacity: calc(max(0, 1 - var(--notificacao-i) * 0.34) * var(--fase, 1));
+}
+
+
+/* ---------- Código ----------
+   Terminal ou trecho de código correndo. Esta marca FALA de máquina, e o
+   código em cena é conteúdo real: o que aparece na tela roda.
+
+   A forma é a do B14/B15/B31 do fabrica-videos — painel em --video-panel,
+   filete de 1 px, barra com três pontos, mono em corpo grande, e a linha
+   ainda não escrita como hairline. O cursor NÃO pisca: a posição dele é
+   função de --fase, como tudo. Realce de sintaxe por papel semântico, e
+   nenhum segredo em tela, nem falso. */
+.codigo {
+  --codigo-linhas: 6;
+  --codigo-cursor: 1;
+  --codigo-escrito: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--linha-1);
+  border-radius: var(--radius-lg);
+  background: var(--video-panel);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.codigo__barra {
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--escala, 1));
+  height: calc(34px * var(--escala, 1));
+  padding: 0 calc(16px * var(--escala, 1));
+  border-bottom: 1px solid var(--linha-1);
+  flex: 0 0 auto;
+}
+
+.codigo__ponto {
+  width: calc(7px * var(--escala, 1));
+  height: calc(7px * var(--escala, 1));
+  border-radius: var(--radius-pill);
+  background: var(--linha-1);
+}
+
+.codigo__titulo {
+  margin-left: calc(10px * var(--escala, 1));
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-4);
+}
+
+.codigo__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--escala, 1));
+  padding: calc(18px * var(--escala, 1));
+  font-size: calc(17px * var(--escala, 1));
+  line-height: 1.45;
+}
+
+.codigo__linha { display: flex; align-items: baseline; gap: calc(10px * var(--escala, 1)); color: var(--tinta-2); white-space: pre-wrap; }
+
+/* o prompt é o ÚNICO acento do terminal, e é o de apoio — não o de traço. O roxo reprova
+   como LETRA pela lei dos dois acentos (medido aqui: 2,89:1 sobre --video-panel, contra os
+   3:1 que o `check --contrast` do motor exige), e vale como filete. É a mesma razão pela qual
+   o sublinhado da legenda é roxo e a palavra ativa não é. */
+.codigo__prompt { color: var(--apoio); flex: 0 0 auto; font-variation-settings: "wght" var(--voz-firme); }
+
+.codigo__linha[data-tipo="comando"] { color: var(--tinta-1); }
+.codigo__linha[data-tipo="saida"] { color: var(--tinta-3); }
+.codigo__linha[data-tipo="mais"] { color: var(--success); }
+.codigo__linha[data-tipo="menos"] { color: var(--error); }
+
+/* a linha ainda não escrita: hairline, não espaço em branco — a janela tem
+   a altura toda desde o começo e nada se desloca quando a linha chega. */
+.codigo__vazia { height: calc(1px * var(--escala, 1)); width: 62%; background: var(--linha-2); align-self: flex-start; margin: calc(11px * var(--escala, 1)) 0; }
+
+.codigo__cursor {
+  display: inline-block;
+  width: calc(9px * var(--escala, 1));
+  height: calc(19px * var(--escala, 1));
+  background: currentColor;
+  vertical-align: text-bottom;
+  /* a opacidade é função de --fase e é um DEGRAU: o cursor está no lugar ou
+     não está. Piscar por relógio é o que o cânone proíbe. */
+  opacity: var(--codigo-cursor, 1);
+}
+
+/* a digitação: o comprimento visível da linha é função de --fase, e o
+   recorte é por caixa, não por letra — letra a letra em linha longa é o que
+   faz o seek divergir entre workers. */
+.codigo__digita { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: calc(var(--codigo-escrito, 1) * 100%); }
+
+
+/* ---------- Mapa ----------
+   Situa o argumento NO ESPAÇO. Só entra quando o lugar é parte do
+   argumento — mapa decorativo é outro papel.
+
+   O recorte é um SVG esquemático LOCAL: nenhum tile de terceiro, nenhuma
+   fronteira desenhada de memória. O mapa já está desenhado; o que entra por
+   --fase são os pontos e as rotas. */
+.mapa {
+  --stagger-mapa: 0.12;
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.mapa__recorte { display: block; width: 100%; height: auto; }
+/* SÓ o recorte-base: `.mapa__recorte circle` pegaria também o ponto, e por especificidade
+   (0,1,1 contra 0,1,0) venceria o `.mapa__ponto` — o ponto laranja saía cinza e a rota roxa
+   saía hairline (visto no PNG). O recorte tem classe própria, e as figuras do dado ficam de
+   fora dele. */
+.mapa__base path,
+.mapa__base polygon,
+.mapa__base rect,
+.mapa__base circle { fill: none; stroke: var(--linha-1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mapa__base .mapa__terra { fill: color-mix(in srgb, currentColor 8%, transparent); }
+
+.mapa__ponto {
+  --mapa-i: 0;
+  fill: var(--apoio);
+  stroke: none;
+  /* cascata por índice: cada ponto lê a própria fase, deslocada. Nenhum
+     keyframe por filho. */
+  opacity: clamp(0, (var(--fase, 1) - var(--mapa-i) * var(--stagger-mapa, 0.12)) / 0.2, 1);
+}
+
+.mapa__halo { fill: none; stroke: var(--apoio); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.4; }
+
+.mapa__rota {
+  fill: none;
+  stroke: var(--traco);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--mapa-perimetro, 2000);
+  stroke-dashoffset: calc(var(--mapa-perimetro, 2000) * (1 - var(--fase, 1)));
+}
+
+.mapa__rotulo {
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  fill: var(--tinta-3);
+}
+
+.mapa__fonte { margin-top: calc(10px * var(--escala, 1)); font-family: var(--font-mono); font-size: calc(11px * var(--escala, 1)); color: var(--tinta-4); }
+
+
+/* ---------- Carrossel ----------
+   Telas ou cartões em série: quantos, e em que ordem. O trilho desliza por
+   --fase, linearmente, e o item ativo é o que está na posição de leitura —
+   ele NÃO cresce para anunciar isso (o tamanho é o mesmo; quem muda é a
+   tinta). Sem laço infinito e sem rolagem por relógio. */
+.carrossel {
+  --carrossel-i: 0;
+  --carrossel-largura: 420px;
+  --carrossel-gap: 28px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.carrossel__trilho {
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--carrossel-gap) * var(--escala, 1));
+  /* o trilho anda; a janela fica. O deslocamento é o índice FRACIONÁRIO
+     vezes o passo — é assim que ele para em cada item sem relógio. */
+  transform: translateX(calc(var(--carrossel-i) * (var(--carrossel-largura) + var(--carrossel-gap)) * var(--escala, 1) * -1));
+}
+
+.carrossel__item {
+  --carrossel-aceso: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--escala, 1));
+  width: calc(var(--carrossel-largura) * var(--escala, 1));
+  flex: 0 0 auto;
+  color: color-mix(in srgb, currentColor calc(44% + 56% * var(--carrossel-aceso)), transparent);
+}
+
+.carrossel__midia {
+  height: calc(150px * var(--escala, 1));
+  border: 1px solid var(--linha-1);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--video-panel) 88%, transparent);
+  overflow: hidden;
+}
+
+.carrossel__midia > img, .carrossel__midia > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.carrossel__rotulo {
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--escala, 1));
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+/* leque: os cartões se sobrepõem; túnel: eles recuam em profundidade. Os
+   dois medem pelo mesmo passo, para o índice continuar valendo. */
+.carrossel--leque .carrossel__item { margin-right: calc(var(--carrossel-largura) * var(--escala, 1) * -0.42); }
+.carrossel--tunel .carrossel__item { transform: scale(calc(0.82 + 0.18 * var(--carrossel-aceso))); transform-origin: 50% 50%; }
+
+
+/* ---------- Interação ----------
+   O GESTO de quem usa: o toque, o arraste, o cursor que chega e age. É o
+   que transforma uma tela parada na demonstração de um uso.
+
+   O ponteiro é um anel de traço, genérico — nunca o cursor de um sistema
+   identificável. A trajetória é função de --fase, e o efeito no conteúdo
+   acontece DEPOIS do gesto, nunca junto. */
+.interacao {
+  --de-x: 0;
+  --de-y: 0;
+  --para-x: 0;
+  --para-y: 0;
+  --acao-em: 0.7;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.interacao__ponteiro {
+  position: absolute;
+  width: calc(26px * var(--escala, 1));
+  height: calc(26px * var(--escala, 1));
+  margin: calc(-13px * var(--escala, 1)) 0 0 calc(-13px * var(--escala, 1));
+  border: calc(2px * var(--escala, 1)) solid var(--video-ink);
+  border-radius: var(--radius-pill);
+  left: calc((var(--de-x) + (var(--para-x) - var(--de-x)) * clamp(0, var(--fase, 1) / max(0.0001, var(--acao-em)), 1)) * 100%);
+  top: calc((var(--de-y) + (var(--para-y) - var(--de-y)) * clamp(0, var(--fase, 1) / max(0.0001, var(--acao-em)), 1)) * 100%);
+}
+
+/* a consumação: o anel fecha uma vez no ponto declarado. Não pulsa, não
+   repete — um gesto tem um toque. */
+.interacao__toque {
+  position: absolute;
+  width: calc(56px * var(--escala, 1));
+  height: calc(56px * var(--escala, 1));
+  margin: calc(-28px * var(--escala, 1)) 0 0 calc(-28px * var(--escala, 1));
+  border: calc(2px * var(--escala, 1)) solid var(--apoio);
+  border-radius: var(--radius-pill);
+  left: calc(var(--para-x) * 100%);
+  top: calc(var(--para-y) * 100%);
+  --interacao-t: clamp(0, (var(--fase, 1) - var(--acao-em)) / 0.18, 1);
+  transform: scale(calc(0.3 + 0.7 * var(--interacao-t)));
+  /* o anel NÃO EXISTE antes do toque: `round(up, t, 1)` é 0 enquanto t é 0 e 1 no instante
+     em que ele começa. Sem esse portão o anel ficava em cena o gesto inteiro, pequeno e
+     parado, e o toque deixava de ser um evento (visto no PNG). */
+  opacity: calc(round(up, var(--interacao-t), 1) * (1 - var(--interacao-t)));
+}
+
+.interacao__rastro {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--tinta-4);
+  stroke-width: 1;
+  stroke-dasharray: 6 8;
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* ---------- Textura ----------
+   A matéria da marca sobre o quadro: grão, meio-tom, retícula, máscara. É o
+   que o fabrica-videos põe nos 34 blocos ("fundo nunca chapado") e o que dá
+   vida nomeada a um hold.
+
+   Toda aleatoriedade tem SEMENTE declarada — e a desta casa não é aleatória
+   de verdade: é uma grade regular deslocada, que dá o mesmo grão em
+   qualquer máquina, em qualquer ordem de seek. */
+.textura {
+  --textura-intensidade: 0.15;
+  --textura-semente: 1;
+  --textura-passo: 3px;
+  position: absolute;
+  inset: calc(-4% - var(--textura-semente) * 0px);
+  pointer-events: none;
+  opacity: var(--textura-intensidade);
+}
+
+.textura--grao {
+  /* 14%, e não 60%: a 60% dois grãos sobrepostos lavavam o quadro inteiro de cinza (visto
+     no PNG). É a mesma tinta do grão dos 34 blocos do fabrica-videos. */
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 0);
+  background-size: var(--textura-passo) var(--textura-passo);
+  background-position: calc(var(--textura-semente) * 1px) calc(var(--textura-semente) * 1px);
+}
+
+.textura--meio-tom {
+  background-image: radial-gradient(circle at 50% 50%, color-mix(in srgb, currentColor 20%, transparent) 30%, transparent 32%);
+  background-size: calc(var(--textura-passo) * 2.5) calc(var(--textura-passo) * 2.5);
+  background-position: calc(var(--textura-semente) * 2px) calc(var(--textura-semente) * 1px);
+}
+
+.textura--dither {
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, currentColor 16%, transparent) 0 1px, transparent 1px calc(var(--textura-passo) * 1.4)),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, currentColor 11%, transparent) 0 1px, transparent 1px calc(var(--textura-passo) * 1.8));
+  background-position: calc(var(--textura-semente) * 1px) 0, 0 calc(var(--textura-semente) * 1px);
+}
+
+/* máscara: a textura DENTRO do texto, não por cima dele */
+.textura--mascara {
+  position: static;
+  inset: auto;
+  opacity: 1;
+  background-image: repeating-linear-gradient(0deg, currentColor 0 2px, transparent 2px calc(var(--textura-passo) * 1.6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Vídeo: o ciclo que fecha em si mesmo. --fase 0→1 desloca a grade de
+   EXATAMENTE um passo, então o estado em 1 é idêntico ao estado em 0 e o
+   ciclo não tem salto. Nunca `infinite`. */
+.textura--fase {
+  background-position:
+    calc(var(--textura-semente) * 1px + var(--fase, 0) * var(--textura-passo))
+    calc(var(--textura-semente) * 1px + var(--fase, 0) * var(--textura-passo));
+}
+
+
+/* ---------- Gráfico ----------
+   O papel `grafico` do cânone é o único que não tinha classe nenhuma nesta
+   marca (lacuna aberta na 3.9.0): os gráficos eram o `@jumper-lab/dataviz`,
+   que monta uma vez no load e não sabe crescer por --fase.
+
+   Esta é a forma de VÍDEO do gráfico: o eixo já está desenhado, a série
+   cresce por --fase, e a leitura em --fase 1 é a mesma imagem que um
+   gráfico estático daria. As séries pintam pelos papéis --chart-1…6, nunca
+   por valor escolhido na hora. */
+.grafico {
+  --grafico-series: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: calc(10px * var(--escala, 1));
+  min-width: 0;
+}
+
+.grafico__plano { position: relative; grid-column: 2; grid-row: 1; }
+
+.grafico__eixos { position: absolute; inset: 0; }
+.grafico__eixos line { stroke: var(--linha-1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.grafico__eixos .grafico__base { stroke: var(--linha-1); }
+
+.grafico__desenho { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* A JANELA que revela a série, da esquerda para a direita, por --fase. É o mesmo
+   `clip-path: inset()` do `.revela` da marca — aplicado a uma CAIXA de verdade, e não a um
+   `<clipPath>` de SVG: ali a propriedade geométrica `width` com calc() não pegou (medido:
+   a área saía cheia com a linha ainda a meio caminho, visto no PNG).
+
+   O EIXO fica FORA desta janela, no seu próprio SVG: eixo que se desenha é régua que se
+   move, e o cânone proíbe. */
+.grafico__revela {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((1 - var(--fase, 1)) * 100%) 0 0);
+}
+
+/* a BARRA não se revela da esquerda: ela cresce DA BASE, uma a uma. Para essa forma a janela
+   não recorta nada, e quem anda por --fase é o `scaleY` de cada barra. */
+.grafico__revela--tudo { clip-path: none; }
+
+.grafico__serie {
+  --grafico-i: 0;
+  --grafico-cor: var(--chart-1);
+  fill: none;
+  stroke: var(--grafico-cor);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.grafico__serie[data-serie="2"] { --grafico-cor: var(--chart-2); }
+.grafico__serie[data-serie="3"] { --grafico-cor: var(--chart-3); }
+.grafico__serie[data-serie="4"] { --grafico-cor: var(--chart-4); }
+.grafico__serie[data-serie="5"] { --grafico-cor: var(--chart-5); }
+.grafico__serie[data-serie="6"] { --grafico-cor: var(--chart-6); }
+
+/* área: o mesmo caminho, fechado, com a tinta da série a 14%. Ela NÃO tem opacidade por
+   --fase: quem a revela é a janela, junto com a linha — os dois no mesmo tempo, que é o que
+   faz o preenchimento nunca ir à frente do traço. */
+.grafico__area { fill: color-mix(in srgb, var(--grafico-cor, var(--chart-1)) 14%, transparent); stroke: none; }
+
+/* barra: cresce da base por --fase, nunca do meio */
+.grafico__barra {
+  fill: var(--grafico-cor, var(--chart-1));
+  transform: scaleY(var(--fase, 1));
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+}
+
+.grafico__rotulo-eixo {
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tinta-4);
+}
+
+.grafico__eixo-y { grid-column: 1; grid-row: 1; align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); }
+.grafico__eixo-x { grid-column: 2; grid-row: 2; }
+
+.grafico__fonte { grid-column: 2; grid-row: 3; font-family: var(--font-mono); font-size: calc(11px * var(--escala, 1)); color: var(--tinta-4); }
+
+/* o eixo truncado tem de DIZER que é truncado, em tela */
+.grafico__truncado { color: var(--warning); }
+
+
+/* ---------- Janela de clipe: a variante ROSTO ----------
+   A `.janela-j` recorta só imagem SEM ROSTO — é a lei da marca, e o
+   fabrica-videos a anota no próprio CSS do B33 ("a .janela-j é proibida
+   para rosto"). Para uma pessoa falando o painel é retangular, sóbrio, com
+   filete e scrim: sem giro, sem borda de papel, sem nada que transforme a
+   pessoa em objeto gráfico. */
+.janela-clipe {
+  --janela-scrim: 0.35;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--linha-1);
+  background: var(--video-panel);
+}
+
+.janela-clipe > img, .janela-clipe > video, .janela-clipe > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* o scrim que separa o material de TERCEIRO do material da marca. No modo
+   rosto ele pode ser 0 — a pessoa não precisa de véu; o print precisa. */
+.janela-clipe__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--video-canvas);
+  opacity: var(--janela-scrim, 0.35);
+}
+
+.janela-clipe__atribuicao {
+  position: absolute;
+  left: calc(14px * var(--escala, 1));
+  bottom: calc(12px * var(--escala, 1));
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--escala, 1));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.janela-clipe--rosto { --janela-scrim: 0; }
+
+/* @dispositivos:end */
+
+</style>
+<style>
+/* ===== Composição desta peça: portfólio de vídeos com IA. Só tokens do DS. ===== */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
+
+/* topo */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.topo img { height: 22px; width: auto; }
+
+/* abertura */
+.hero { padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 88px); }
+.hero h1 { max-width: 17ch; margin: 0; font-size: var(--type-statement); line-height: 1.02; font-variation-settings: "wght" var(--voz-tese); }
+.hero .type-lede { max-width: 60ch; margin-top: var(--space-6); }
+.vantagens { display: grid; grid-template-columns: 1fr; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha-1); }
+.vantagem { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-1) var(--space-3); padding: var(--space-5) 0; border-bottom: 1px solid var(--linha-1); }
+.vantagem .indexed-list__num { grid-row: span 2; line-height: 1.6; }
+.vantagem b { font-weight: normal; font-size: 17px; line-height: 1.3; font-variation-settings: "wght" var(--voz-firme); }
+.vantagem p { margin: 0; color: var(--tinta-3); font-size: 15px; line-height: 1.5; }
+@media (min-width: 600px) { .vantagens { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); } }
+@media (min-width: 1040px) {
+  .vantagens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vantagem { grid-template-columns: minmax(0, 1fr); border-bottom: 0; padding: var(--space-6) 0 0; }
+  .vantagem .indexed-list__num { grid-row: auto; margin-bottom: var(--space-2); }
+}
+
+/* o momento de marca da abertura: um recorte do DS, nunca um organic inteiro */
+.faixa-marca { display: block; width: 100%; height: clamp(56px, 9vw, 140px); object-fit: cover; }
+
+/* trilho das categorias */
+.categorias { position: sticky; top: 0; z-index: 50; }
+.categorias__trilho { display: flex; align-items: center; gap: var(--space-6); min-height: 56px; overflow-x: auto; scrollbar-width: none; }
+.categorias__trilho::-webkit-scrollbar { display: none; }
+.categorias__trilho a { flex: 0 0 auto; padding: var(--space-2) 0 5px; border-bottom: 3px solid transparent; color: var(--tinta-3); font-size: 14px; font-variation-settings: "wght" var(--voz-fala); transition: color var(--duration) var(--ease-jumper), border-color var(--duration) var(--ease-jumper); }
+.categorias__trilho a:hover { color: var(--tinta-1); }
+.categorias__trilho a[aria-current="true"] { color: var(--tinta-1); border-bottom-color: var(--traco); }
+@media (max-width: 759px) {
+  .categorias__trilho { -webkit-mask-image: linear-gradient(90deg, var(--jumper-black) 82%, transparent); mask-image: linear-gradient(90deg, var(--jumper-black) 82%, transparent); padding-right: var(--space-12); }
+}
+
+/* seções */
+.secao { padding-top: var(--section-pad); scroll-margin-top: 56px; }
+.secao .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.secao__lado { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.copiar { min-height: 36px; padding: 0 14px; font-size: 13px; }
+
+/* grades de vídeo: a proporção é a do arquivo (medida), nunca um corte */
+.grade { display: grid; gap: var(--space-8) var(--space-4); }
+.grade--v { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.grade--h { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.grade + .grade { margin-top: var(--space-10); }
+@media (min-width: 760px) { .grade { gap: var(--space-10) var(--space-5); } .grade--v { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+
+.clip { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; }
+.clip__tela { position: relative; overflow: hidden; border-radius: var(--radius-md); background: var(--jumper-black); }
+.clip__tela::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--linha-1); border-radius: inherit; pointer-events: none; }
+.clip--v .clip__tela { aspect-ratio: 9 / 16; }
+.clip--h .clip__tela { aspect-ratio: 16 / 9; }
+.clip video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--jumper-black); }
+.clip figcaption { display: flex; flex-direction: column; gap: var(--space-1); }
+.clip__titulo { font-size: 15px; line-height: 1.3; font-variation-settings: "wght" var(--voz-firme); }
+
+/* índice por marca: a lista de casos do DS, mais compacta */
+.case-list .case-row { padding: var(--space-6) 0; }
+.case-list .case-row h3 { font-size: clamp(22px, 2.4vw, 30px); }
+@media (max-width: 959px) {
+  .case-list .case-row { grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; padding: var(--space-5) 0; }
+  .case-list .case-row__metric strong { font-size: 28px; }
+  .case-list .case-row__action { display: none; }
+}
+.case-row__action svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* encerramento */
+.cta-gradient { margin-top: var(--section-pad); scroll-margin-top: 56px; }
+.cta-gradient h2 { font-size: var(--type-title); }
+.cta-gradient p { font-size: var(--type-lede); line-height: 1.45; }
+
+.rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-8); padding-bottom: var(--space-12); }
+.rodape img { height: 18px; width: auto; }
+</style>
+</head>
+<body>
+
+<header class="wrap topo">
+  <img src="https://brand.jumpers.cloud/logos/wordmark-white.png" alt="Jumper" width="88" height="22">
+  <span class="label">Portfólio</span>
+</header>
+
+<section class="wrap hero" id="topo">
+  <p class="eyebrow">Vídeos feitos com Inteligência Artificial</p>
+  <h1>Vídeos para sua marca <em>em volume</em>, sem o custo de uma produtora.</h1>
+  <p class="type-lede">Todos os vídeos abaixo foram criados com IA e podem ser totalmente personalizados para o seu negócio — produto, cenário, roteiro, narração e identidade visual. Uma fração do custo e do prazo de uma equipe de produção tradicional.</p>
+  <ul class="vantagens">
+    <li class="vantagem"><span class="indexed-list__num">01</span><b>Baixo custo</b><p>Sem diária de equipe, estúdio, elenco ou locação.</p></li>
+    <li class="vantagem"><span class="indexed-list__num">02</span><b>Entrega rápida</b><p>Dias, não semanas. Variações para teste A/B sem refilmar.</p></li>
+    <li class="vantagem"><span class="indexed-list__num">03</span><b>100% personalizado</b><p>Seu produto, sua marca, sua voz — roteiro feito sob medida.</p></li>
+    <li class="vantagem"><span class="indexed-list__num">04</span><b>Todos os formatos</b><p>Reels, Stories, TikTok, YouTube e anúncios 16:9.</p></li>
+  </ul>
+</section>
+
+<img class="faixa-marca" src="_ds/3.16.0/cuts/ribbon-01.jpg" alt="">
+
+<nav class="site-header categorias" aria-label="Categorias">
+  <div class="wrap categorias__trilho" id="nav"></div>
+</nav>
+
+<main id="main"></main>
+
+<section class="cta-gradient" id="contato">
+  <div class="cta-gradient__bg"><img src="_ds/3.16.0/cuts/land-01.jpg" alt=""></div>
+  <div class="cta-gradient__scrim"></div>
+  <div class="wrap cta-gradient__layout">
+    <h2>Quer um vídeo assim para a sua marca?</h2>
+    <div>
+      <p>Fale com a gente e receba um roteiro personalizado.</p>
+      <!-- WhatsApp da Jumper, o mesmo dos botões do jumper.studio; a conversa abre com a mensagem pronta -->
+      <a class="btn btn-primary btn-lg" href="https://wa.me/5521964369191?text=Ol%C3%A1%21%20Vi%20o%20portf%C3%B3lio%20de%20v%C3%ADdeos%20feitos%20com%20IA%20e%20quero%20um%20roteiro%20para%20a%20minha%20marca." target="_blank" rel="noopener">Falar com a Jumper<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap rodape">
+  <img src="https://brand.jumpers.cloud/logos/wordmark-white.png" alt="Jumper" width="72" height="18">
+  <span class="label">Todos os vídeos foram produzidos com Inteligência Artificial</span>
+</footer>
+
+<script>
+const VIDEO = 'https://channel.jumpers.cloud/portfolio/';
+const CAPA = 'posters/';
+// [arquivo, marca, título, categoria, quadro] — quadro medido no arquivo (ffprobe): v = vertical, h = horizontal
+const V = [
+ ['bertha-bettoni-arquitetura-apartamento-sala','Bertha Bettoni Arquitetura','Apartamento — Sala','arquitetura','v'],
+ ['bertha-bettoni-arquitetura-clinica-recepcao','Bertha Bettoni Arquitetura','Clínica — Recepção','arquitetura','v'],
+ ['bertha-bettoni-arquitetura-consultorio','Bertha Bettoni Arquitetura','Consultório','arquitetura','v'],
+ ['bertha-bettoni-arquitetura-cozinha','Bertha Bettoni Arquitetura','Cozinha','arquitetura','v'],
+ ['bertha-bettoni-arquitetura-cozinha-jantar','Bertha Bettoni Arquitetura','Cozinha & Jantar','arquitetura','v'],
+ ['bertha-bettoni-arquitetura-horta','Bertha Bettoni Arquitetura','Horta','arquitetura','v'],
+ ['bertha-bettoni-arquitetura-restaurante','Bertha Bettoni Arquitetura','Restaurante','arquitetura','v'],
+ ['bertha-bettoni-arquitetura-sala-de-jantar','Bertha Bettoni Arquitetura','Sala de Jantar','arquitetura','v'],
+ ['grupo-creamy-stick-fps-99','Grupo Creamy','Stick FPS 99','performance','v'],
+ ['grupo-creamy-vitamina-c-gold','Grupo Creamy','Vitamina C Gold','performance','v'],
+ ['grupo-creamy-rotina-antiacne','Grupo Creamy','Rotina Antiacne','performance','v'],
+ ['grupo-creamy-quiz-awareness','Grupo Creamy','Quiz Awareness','performance','v'],
+ ['grupo-creamy-duas-amigas','Grupo Creamy','Duas Amigas','performance','v'],
+ ['grupo-creamy-elevador','Grupo Creamy','Elevador','performance','v'],
+ ['grupo-creamy-sofa','Grupo Creamy','Sofá','performance','v'],
+ ['grupo-creamy-pele-close','Grupo Creamy','Pele Close','branding','h'],
+ ['grupo-creamy-outdoor-vitamina-c','Grupo Creamy','Outdoor Vitamina C','branding','v'],
+ ['grupo-creamy-stick-packshot','Grupo Creamy','Stick Packshot','branding','v'],
+ ['grupo-creamy-skelt-produto-16x9','Grupo Creamy','Skelt — Produto','branding','h'],
+ ['jui-engarrafamento','Jui','Engarrafamento','performance','v'],
+ ['jui-monta-em-casa','Jui','Monta em Casa','performance','v'],
+ ['liquidz-starter-kit-a-explosao','Liquidz','Starter Kit — A Explosão','performance','h'],
+ ['liquidz-produto','Liquidz','Produto','branding','h'],
+ ['seudate-deu-match','SeuDate','Deu Match','performance','v'],
+ ['seudate-entregadora','SeuDate','Entregadora','humor','v'],
+ ['seudate-romance','SeuDate','Romance','performance','v'],
+ ['odontoqueiroz-institucional','OdontoQueiroz','Institucional','saude','h'],
+ ['odontoqueiroz-recepcao','OdontoQueiroz','Recepção','saude','v'],
+ ['odontoqueiroz-medit-reels','OdontoQueiroz','Medit Reels','saude','v'],
+ ['odontoqueiroz-comedia-1','OdontoQueiroz','Comédia 1','humor','v'],
+ ['odontoqueiroz-comedia-2','OdontoQueiroz','Comédia 2','humor','v'],
+ ['makai-promo-2d','Makai','Promo 2D Animado','branding','h'],
+ ['roboto-inovacoes-promo','Roboto Inovações','Promo','branding','h'],
+];
+// [âncora, categoria, título, descrição]
+const CATS = [
+ ['performance-ads','performance','Performance Ads','Anúncios feitos para converter: gancho forte, produto em destaque e CTA claro. Ideais para Meta Ads e TikTok.'],
+ ['arquitetura','arquitetura','Arquitetura & Interiores','Projetos ganham vida: ambientes renderizados em movimento, antes mesmo da obra.'],
+ ['branding','branding','Branding & Produto','Packshots, institucionais e animações que constroem marca e valorizam o produto.'],
+ ['saude','saude','Saúde & Clínicas','Vídeos para clínicas e consultórios: institucional, estrutura e tecnologia.'],
+ ['humor','humor','Humor & Storytelling','Esquetes e histórias que prendem a atenção e geram compartilhamento.'],
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const nomeCat = k => CATS.find(c => c[1] === k)[2];
+const qtd = n => n + (n === 1 ? ' vídeo' : ' vídeos');
+const ICONE_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+const ICONE_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const ICONE_SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+// rótulo acima do título: a marca nas seções de categoria, a categoria nas seções de marca
+const clip = (v, rotulo) => `<figure class="clip clip--${v[4]}">
+  <div class="clip__tela"><video src="${VIDEO + v[0]}.mp4" data-poster="${CAPA + v[0]}.jpg" controls playsinline preload="none" aria-label="${esc(v[1] + ' — ' + v[2])}"></video></div>
+  <figcaption><span class="label">${esc(rotulo)}</span><span class="clip__titulo">${esc(v[2])}</span></figcaption>
+</figure>`;
+
+const grades = (lista, rotulo) => ['v', 'h']
+  .map(q => lista.filter(v => v[4] === q))
+  .filter(l => l.length)
+  .map(l => `<div class="grade grade--${l[0][4]}">${l.map(v => clip(v, rotulo(v))).join('')}</div>`)
+  .join('');
+
+const secao = (id, abre, titulo, desc, lista, rotulo) => `<section class="wrap secao" id="${id}">
+  <div class="section-head">
+    <div><p class="eyebrow">${esc(abre)}</p><h2 class="section-title">${esc(titulo)}</h2></div>
+    <div class="secao__lado"><p class="section-lede">${esc(desc)}</p>
+      <button type="button" class="btn btn-ghost copiar" data-id="${id}">${ICONE_LINK}<span>Copiar link desta seção</span></button></div>
+  </div>
+  ${grades(lista, rotulo)}
+</section>`;
+
+const marcas = [...new Set(V.map(v => v[1]))];
+let html = '';
+let nav = '';
+CATS.forEach(([id, k, t, d]) => {
+  const l = V.filter(v => v[3] === k);
+  html += secao(id, 'Categoria · ' + qtd(l.length), t, d, l, v => v[1]);
+  nav += `<a href="#${id}">${esc(t)}</a>`;
+});
+
+html += `<section class="wrap secao" id="marcas">
+  <div class="section-head">
+    <div><p class="eyebrow">${marcas.length} marcas</p><h2 class="section-title">Por marca</h2></div>
+    <div class="secao__lado"><p class="section-lede">Veja todos os vídeos de uma marca específica.</p></div>
+  </div>
+  <div class="case-list">${marcas.map((m, i) => {
+    const l = V.filter(v => v[1] === m);
+    const cats = CATS.filter(c => l.some(v => v[3] === c[1])).map(c => c[2]).join(' · ');
+    return `<a class="case-row" href="#${slug(m)}">
+      <span class="case-row__num">${String(i + 1).padStart(2, '0')}</span>
+      <div><span class="case-row__client">${esc(cats)}</span><h3>${esc(m)}</h3></div>
+      <div class="case-row__metric"><strong>${l.length}</strong><span>${l.length === 1 ? 'vídeo' : 'vídeos'}</span></div>
+      <span class="case-row__action">Ver vídeos ${ICONE_SETA}</span>
+    </a>`;
+  }).join('')}</div>
+</section>`;
+nav += '<a href="#marcas">Por marca</a><a href="#contato">Contato</a>';
+
+marcas.forEach(m => {
+  const l = V.filter(v => v[1] === m);
+  html += secao(slug(m), 'Marca · ' + qtd(l.length), m, 'Todos os vídeos da marca.', l, v => nomeCat(v[3]));
+});
+
+document.getElementById('main').innerHTML = html;
+const trilho = document.getElementById('nav');
+trilho.innerHTML = nav;
+
+// capa só quando o vídeo chega perto da tela: são 33 capas, cada uma aparece duas vezes
+const videos = [...document.querySelectorAll('video[data-poster]')];
+const poeCapa = v => { v.poster = v.dataset.poster; };
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { poeCapa(e.target); io.unobserve(e.target); } }), { rootMargin: '800px 0px' });
+  videos.forEach(v => io.observe(v));
+} else { videos.forEach(poeCapa); }
+
+// um vídeo tocando por vez
+document.addEventListener('play', e => videos.forEach(v => v !== e.target && v.pause()), true);
+
+// copiar o link da seção
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); return true; } catch (_) {
+    const t = document.createElement('textarea');
+    t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (__) {}
+    t.remove(); return ok;
+  }
+}
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', async () => {
+  const ok = await copiar(location.href.split('#')[0] + '#' + b.dataset.id);
+  const original = b.innerHTML;
+  b.innerHTML = ok ? ICONE_OK + '<span>Link copiado</span>' : '<span>Não deu para copiar</span>';
+  setTimeout(() => { b.innerHTML = original; }, 1600);
+}));
+
+// o trilho marca a seção em que o leitor está; as seções de marca acendem "Por marca"
+const links = new Map([...trilho.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
+const marcaIds = new Set(marcas.map(slug));
+const acende = id => {
+  const alvo = links.get(marcaIds.has(id) ? 'marcas' : id);
+  if (!alvo || alvo.getAttribute('aria-current') === 'true') return;
+  links.forEach(a => a.removeAttribute('aria-current'));
+  alvo.setAttribute('aria-current', 'true');
+  trilho.scrollTo({ left: alvo.offsetLeft - trilho.clientWidth / 3, behavior: 'smooth' });
+};
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && acende(e.target.id)), { rootMargin: '-35% 0px -60% 0px' });
+  document.querySelectorAll('.secao, #contato').forEach(s => spy.observe(s));
+}
+
+// âncora na chegada: as seções nascem do script, então o navegador não acha o alvo sozinho
+if (location.hash) {
+  const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (alvo) requestAnimationFrame(() => alvo.scrollIntoView());
+}
+</script>
+</body>
+</html>
