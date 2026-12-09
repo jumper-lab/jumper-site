@@ -14,5 +14,9 @@
     // só /api/* passa pelo worker; todo o resto sai direto dos assets
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Prévias de PR (Worker Previews, Workers Builds roda `npx wrangler preview`).
+  // Elas não herdam os segredos de produção: sem META_CAPI_TOKEN, /api/track
+  // responde 204 e nada chega à Meta.
+  "previews": {}
 }

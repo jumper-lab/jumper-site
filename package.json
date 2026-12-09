@@ -1,0 +1,8 @@
+{
+  "name": "jumper-site",
+  "private": true,
+  "description": "Site da Jumper (jumper.studio): HTML estático servido pelo Worker jumper-site.",
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}
