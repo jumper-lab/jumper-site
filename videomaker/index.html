@@ -4799,6 +4799,23 @@ const V = [
  ['odontoqueiroz-comedia-2','OdontoQueiroz','Comédia 2','humor','v'],
  ['makai-promo-2d','Makai','Promo 2D Animado','branding','h'],
  ['roboto-inovacoes-promo','Roboto Inovações','Promo','branding','h'],
+ ['avisaapp-tres-toques-9x16','AvisaApp','Três Toques','performance','v'],
+ ['avisaapp-tres-toques-16x9','AvisaApp','Três Toques','performance','h'],
+ ['avisaapp-tempo-perdido-9x16','AvisaApp','Tempo Perdido','performance','v'],
+ ['avisaapp-tempo-perdido-16x9','AvisaApp','Tempo Perdido','performance','h'],
+ ['avisaapp-segunda-via-9x16','AvisaApp','Segunda Via','performance','v'],
+ ['avisaapp-segunda-via-16x9','AvisaApp','Segunda Via','performance','h'],
+ ['avisaapp-nao-pagou-9x16','AvisaApp','Não Pagou','performance','v'],
+ ['avisaapp-nao-pagou-16x9','AvisaApp','Não Pagou','performance','h'],
+ ['avisaapp-ele-esqueceu-9x16','AvisaApp','Ele Esqueceu','performance','v'],
+ ['avisaapp-ele-esqueceu-16x9','AvisaApp','Ele Esqueceu','performance','h'],
+ ['avisaapp-boleto-esquecido-9x16','AvisaApp','Boleto Esquecido','performance','v'],
+ ['avisaapp-boleto-esquecido-16x9','AvisaApp','Boleto Esquecido','performance','h'],
+ ['avisaapp-bloqueio-meta-9x16','AvisaApp','Bloqueio Meta','performance','v'],
+ ['avisaapp-bloqueio-meta-16x9','AvisaApp','Bloqueio Meta','performance','h'],
+ ['avisaapp-regua','AvisaApp','Régua','performance','v'],
+ ['avisaapp-homem-tech','AvisaApp','Homem Tech','performance','v'],
+ ['avisaapp-boleto-perdido','AvisaApp','Boleto Perdido','performance','v'],
 ];
 // [âncora, categoria, título, descrição]
 const CATS = [
@@ -4874,7 +4891,7 @@ document.getElementById('main').innerHTML = html;
 const trilho = document.getElementById('nav');
 trilho.innerHTML = nav;
 
-// capa só quando o vídeo chega perto da tela: são 33 capas, cada uma aparece duas vezes
+// capa só quando o vídeo chega perto da tela: são 50 capas, cada uma aparece duas vezes
 const videos = [...document.querySelectorAll('video[data-poster]')];
 const poeCapa = v => { v.poster = v.dataset.poster; };
 if ('IntersectionObserver' in window) {
